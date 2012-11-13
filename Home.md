@@ -9,15 +9,20 @@ The approach that we take is to find good solutions to both of these problems us
 
 A typical process follows:
 
-1. The user supplies a random sample of the dataset she wants to deduplicate. She also provides
-a 'data model' that declares what kind of data each field is -- 'String', 'Lat-Long', 'Name', etc. Depending upon the field type, the program will use an appropriate distance measure. Right now, we have only implemented the 'String' type which uses an affine-gap Levenshtein distance. Other field types and distances are easily added.
+1.  The user supplies a random sample of the dataset she wants to deduplicate. She also provides
+    a 'data model' that declares what kind of data each field is -- 'String', 'Lat-Long', 'Name', etc.     
+    Depending upon the field type, the program will use an appropriate distance measure. Right now, we have 
+    only implemented the 'String' type which uses an affine-gap Levenshtein distance. Other field types and 
+    distances are easily added.
 
-2. Using active learning, the program provides a pair of records for the user to label as referring to
-the same thing, different things, or unclear. For each pair in the sample, the program calculates a 
-a distance for each field based upon the data model. Using labeled examples, a regularized
-logistic classifier finds weights for those field distances so that the weighted sum of these distances represents the uncertainty of whether the pairs are duplicates or distinct.
+2.  Using active learning, the program provides a pair of records for the user to label as referring to
+    the same thing, different things, or unclear. For each pair in the sample, the program calculates a 
+    a distance for each field based upon the data model. Using labeled examples, a regularized
+    logistic classifier finds weights for those field distances so that the weighted sum of these distances    
+    represents the uncertainty of whether the pairs are duplicates or distinct.
 
-After a user has labeled an example, this example is added to the training set. Weights are relearned, and the record that the program is now most unsure of is given to the user to label.
+    After a user has labeled an example, this example is added to the training set. Weights are relearned, and   
+    the record that the program is now most unsure of is given to the user to label.
 
 3. Once the user has finished training the classifier, the training data is used again to find a good blocking of the data. Blocking is about finding a set of features which true duplicates tend to share and which distinct records do not, and then only comparing those records that share that feature. For example, we might split the data into blocks that all have the same first five characters in an address field. Since most of the data do not share this feature, we will avoid making most comparisons.
 
