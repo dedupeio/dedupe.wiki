@@ -38,7 +38,7 @@ Once the user has finished training the classifier, the training data is used ag
 For example, we might split the data into blocks that all have the same first five characters in an address field. Since most of the data do not share this feature, we will avoid making most comparisons.
 
 We would like to find a way to block the data so that we have an opportunity to compare every true duplicate, but make as few comparisons of true distinct records as possible. Unfortunately, the only way to
-find the guaranteed optimal blocking is through __exhaustive search__. Since we would like to consider an large number of possible ways of blocking, we use a greedy algorithm, particularly [http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf](Chvatal's Greedy Set-Cover algorithm.)
+find the guaranteed optimal blocking is through __exhaustive search__. Since we would like to consider an large number of possible ways of blocking, we use a greedy algorithm, particularly [Chvatal's Greedy Set-Cover algorithm](http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf).
 
 ### 4. Block the original dataset
 At the end of training we learned a classification rule for comparing records and a good blocking procedure for deciding which fraction of comparisons to make. We can then apply these to our full dataset. First we define the blocks, which is usually a O(n) operation. Then, based on the blocks, produce the set of candidate record pairs to classify. Once we have that set, we could easily split it into chunks and distribute the relatively expensive comparisons across many machines.
