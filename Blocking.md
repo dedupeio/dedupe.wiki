@@ -22,7 +22,7 @@ The simple examples given above are called predicate blocks.
 * __the word 'chicago' is present in the address field__ is an example of a 'token field' predicate.
 
 Others include:
-* whole field (entire fields 
+* whole field
 * token field
 * common integer
 * same three char start
