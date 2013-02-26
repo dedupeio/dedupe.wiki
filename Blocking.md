@@ -18,8 +18,8 @@ Dedupe tries a bunch of these rules out on your training data and figures out wh
 ### Predicate type blocks
 The simple examples given above are called predicate blocks. 
 
-* "the first 3 characters are 'abc'" is an example of a 'same three char start' predicate
-* "the word 'chicago' is present in the address field" is an example of a 'token field' predicate.
+* __the first 3 characters are 'abc'__ is an example of a 'same three char start' predicate
+* __the word 'chicago' is present in the address field__ is an example of a 'token field' predicate.
 
 Others include:
 * whole field (entire fields 
