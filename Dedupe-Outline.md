@@ -1,20 +1,25 @@
-Journalists, academics, and businesses work hard to get big masses of data because we want to know what people or organizations are doing. Unfortunately, once we get the data, we often can't answer our questions, because we can't tell who is who.
+Journalists, academics, and businesses work hard to get big masses of data to learn about what people or organizations are doing. Unfortunately, once we get the data, we often can't answer our questions because we can't tell who is who.
 
-In much real-world data, we do not have a way of absolutely deciding whether two records, say `John Smith` and `J. Smith` are referring to the same person. If this is campaign contribution data, did a `John Smith` give two donations or did `John Smith` and maybe `Jane Smith` give one contribution apiece?
+In much real-world data, we do not have a way of absolutely deciding whether two records, say `John Smith` and `J. Smith` are referring to the same person. If these were records of campaign contribution data, did a `John Smith` give two donations or did `John Smith` and maybe `Jane Smith` give one contribution apiece?
 
-Sometimes we feel pretty confident about deciding. For example, we would be pretty confident that the following two records are the about the same person.
+People are pretty good at making these calls, if they have enough information. For example, I would be pretty confident that the following two records are the about the same person.
 
     first name | last name | address                   | phone   |
     --------------------------------------------------------------
     bob        | roberts   | 1600 pennsylvania ave.   | 555-0123 |
     Robert     | Roberts   | 1600 Pensylvannia Avenue |          |
 
+If we have to decide which records in our data are about the same person or organization, then we could just go through by hand, compare every record, and decide which records are about the same entity. However this is very, very boring and can takes a __long__ time.
 
+Dedupe is a software library that can make these decisions about whether records are about the same person organization about as good as a person can, but quickly. 
 
+The first thing we do is define a way that a computer can calculate whether two records are similar, and if they are similar whether they are about the same thing. Unfortunately, even if we had the perfect way to decide whether a pair of records are distinct or duplicates, we couldn't use if we had to compare every possible pair in our data and our data was even moderately large. So, next, we find a means to only compare records that we think have a chance of being duplicates and avoid the great number of fruitless comparisons of records that are very different. 
 
-As governments and organizations amass enormous datasets and open them to the public, businesses and researchers enjoy a unique opportunity to understand our society and build products based on that insight. Unfortunately, just because we have lots of data does not mean that we can use it. Big data is often full of duplicates and lacks unique identifiers for easy record linkage. Current methods of deduplicating and linking records are expensive or slow, or both. This limits the scope of analysis and applications possible for city governments, not-for-profit service providers, the urban planning and design industry and small businesses. We are building a free, open-source library for fast, accurate deduplication and linkage of records, which will remove a significant barrier to the opportunities of big data.
+Once we have decided whether pairs of records are duplicates, we have to decide whether groups of three records or more are all duplicates. This ends up being trickier than you might expect. 
 
+If all of the above steps are not perfect, and they won't be, we'll end up saying some records are duplicates when they really are not and that some records are not duplicates when they really are. We'll have to decide which of these errors we care about more, and find a good way to trade-off between them.
 
+Table of Contents
 * [Matching records](Matching)
 * [Making smart comparisons](Blocking)
 * [Grouping duplicates](Clustering)
