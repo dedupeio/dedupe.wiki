@@ -16,10 +16,31 @@ We do this approximate matching by creating a set of rules that are easy to calc
 Dedupe tries a bunch of these rules out on your training data and figures out which ones fit the best. It then splits your data up in to a bunch of buckets (usually no bigger than a few hundred records) based on them. Once we've broken the problem down in to these smaller problems, n^2 is no longer a problem.
 
 ### Predicate type blocks
+The simple examples given above are called predicate blocks. 
 
-### Canopy type blocks
-#### TFIDF
+"the first 3 characters are 'abc'" is an example of a 'same three char start' predicate
+"the word 'chicago' is present in the address field" is an example of a 'token field' predicate.
+
+Others include:
+* whole field (entire fields 
+* token field
+* common integer
+* same three char start
+* same five char start
+* same seven char start
+* near integers
+* common four gram
+* common six gram
+
+#### TF/IDF
+Dedupe also supports [TF/IDF](http://en.wikipedia.org/wiki/Tf%E2%80%93idf) predicates. It is similar to the 'token field' predicate, but rather indicates how important a word is in a document given a corpus of files. 
+
+Based on Bilenko's research, we've found that the TF/IDF predicate is one of the best for identifying similar blocks.
 
 ## Learning good blocking rules for given data
+Once you've given dedupe some training input, it will use it to find the best blocking rules to match your data. 
+
 ### Disjunctive Blocking
+
 ### Greedy algorithm
+Since we would like to consider an large number of possible ways of blocking, we use a greedy algorithm, particularly [Chvatal's Greedy Set-Cover algorithm](http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf).
