@@ -11,7 +11,7 @@ People are pretty good at making these calls, if they have enough information. F
 
 If we have to decide which records in our data are about the same person or organization, then we could just go through by hand, compare every record, and decide which records are about the same entity. 
 
-This is very, very boring and can takes a __long__ time. Dedupe is a software library that can make these decisions about whether records are about the same person organization about as good as a person can, but quickly. 
+This is very, very boring and can takes a __long__ time. Dedupe is a software library that can make these decisions about whether records are about the same thing about as good as a person can, but quickly. 
 
 The first thing we do is define a way that a computer can calculate whether two records are similar, and if they are similar whether they are about the same thing. Unfortunately, even if we had the perfect way to decide whether a pair of records are distinct or duplicates, we couldn't use if we had to compare every possible pair in our data and our data was even moderately large. So, next, we find a means to only compare records that we think have a chance of being duplicates and avoid the great number of fruitless comparisons of records that are very different. 
 
