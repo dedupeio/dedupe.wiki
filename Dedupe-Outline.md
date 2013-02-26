@@ -1,3 +1,3 @@
-*[Matching records](Matching)
-*[Making smart comparisons](Blocking)
-*[Grouping duplicates](Clustering)
+* [Matching records](Matching)
+* [Making smart comparisons](Blocking)
+* [Grouping duplicates](Clustering)
