@@ -1,4 +1,4 @@
-Journalists, academics, and businesses work hard to get big masses of data about what people or organizations are doing. Unfortunately, once we get the data, we often can't answer basic questions because we can't tell who is who.
+Journalists, academics, and businesses work hard to get big masses of data because we want to know what people or organizations are doing. Unfortunately, once we get the data, we often can't answer our questions, because we can't tell who is who.
 
 In much real-world data, we do not have a way of absolutely deciding whether two records, say `John Smith` and `J. Smith` are referring to the same person. If this is campaign contribution data, did a `John Smith` give two donations or did `John Smith` and maybe `Jane Smith` give one contribution apiece?
 
