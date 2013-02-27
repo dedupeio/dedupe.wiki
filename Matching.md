@@ -46,7 +46,7 @@ Also, I really would rather not have to set the weights by hand every time. It c
 
 Fortunately, we can solve both problems with a technique called regularized logistic regression. If we supply pairs of records that we label as either being duplicates or distinct, then Dedupe will learn a set of weights such that the record distance can easily be transformed into our best estimate of the probability that a pair of records are duplicates. 
 
-Once we have learned these good weights, we want to use them to find which records are duplicates. But turns out that doing this the naive way will usually not work, and [we'll have to something smarter](Blocking).
+Once we have learned these good weights, we want to use them to find which records are duplicates. But turns out that doing this the naive way will usually not work, and [we'll have to do something smarter](Blocking).
 
 ### Active learning
 In order to learn those weights, Dedupe needs example pairs with labels. Most of the time, we will need people to supply those labels.
