@@ -1,13 +1,34 @@
-## Problem of combinatorial explosion
-As it turns out, the brute-force approach for detecting duplicates is a pretty good solution. You just compare every record to everything else and you can expect to get to get very good [precision and recall](http://en.wikipedia.org/wiki/Precision_and_recall).
+Say we have magic function that takes in a pair of records and always returns a `False` if a pair of records are distinct and `True' if a pair of records refer the the same person or organization.
 
-However, as our input data grows in size, the number of comparisons we need to make increases exponentially at On^2. De-duplicating 10k records would mean 100 million comparisons. De-duplicating 1 million records would mean 1 TRILLION comparisons. 
+Let's say that this function was pretty slow. It always took one second to return.
 
-Computers today are fast, but not fast enough to do that many operations in a reasonable amount of time.
+How long would it take to duplicate a thousand records?
 
-Thankfully, the dedupe library uses a trick called blocking to reduce the number of comparisons we need to make by over 99%.
+Within a data set of thousand records, there are <sup>1,000&times;999</sup>&frasl;<sub>10</sub> = 499,500 unique possible pair of records. If we compared all of them using our magic function it would take six days.
 
-## We'd like to only compare records that are true duplicates
+But, one second is a **long** time, let's say we sped it up so that we can make 10,000 comparisons per second. Now we can get through our thousand record long dataset in less than a minute
+
+Feeling good about our super fast comparison function, let's take on a data set of 10,000 records. Now there are <sup>100,000&times;99,999</sup>&frasl;<sub>10</sub> = 4,999,950,000 unique possible pairs. If compare all of them with our super fast comparison function, it will take six days again.
+
+If we want to work with moderately sized data, we have to find a of making fewer comparisons.
+		
+## Duplicates are rare
+In real world data, nearly all possible pairs of records are not duplicates. 
+
+In this four record example below, only two pairs of records are duplicates (the first two and the last two), while there are four unique pairs of records that are not duplicates. This typical fraction of true duplicate pairs gets very small, very quickly as the length of a dataset grows.
+
+
+    first name | last name | address                  | phone        |
+    ------------------------------------------------------------------
+    bob        | roberts   | 1600 pennsylvania ave.   | 555-0123     |
+    Robert     | Roberts   | 1600 Pensylvannia Avenue |              |
+    steve      | Jones     | 123 Cowabunga Lane       | 555-0000     |
+    Stephen    | Janes     | 123 Cawabunga Ln         | 444-555-0000 |
+
+If we could only compare records that were true duplicates we would not run into the explosion of comparisons. Of course if already knew where the true duplicates were, we wouldn't need to compare any individual records. Unfortunately we don't but we do quite well if just compare records that were somewhat similar.
+
+## 
+
 First, we assume that most comparisons we would make are of records that are not even remotely similar. Chances are that given a record in a set of 10,000, at most there are only a few hundred that are even close. What we want to do is only find the records that are sort of similar and compare them while ignoring everything else.
 
 ## Blocking as approximation
