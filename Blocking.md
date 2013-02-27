@@ -55,11 +55,11 @@ Others simple predicates we use include:
 * common six gram
 
 ### Canopies
-Dedupe also uses another way of producing blocks called canopies, which (was developed by Andrew McCallum, Kamal Nigamy, and Lyle Ungar)[http://www.kamalnigam.com/papers/canopy-kdd00.pdf]. 
+Dedupe also uses another way of producing blocks called canopies, which [was developed by Andrew McCallum, Kamal Nigamy, and Lyle Ungar](http://www.kamalnigam.com/papers/canopy-kdd00.pdf). 
 
 Here's the basic idea: We start with the first record in our data. We add it to a new canopy group and call it the target record. We then go through the rest of the records. If a record is close enough to target record then we add it to the canopy group. Once we have passed through the data, we find the next record that was not assigned to a canopy and this become our target record for a new canopy and we repeat the process until every record is part of a canopy.
 
-In order to build canopies, we need a distance that we can compute without have to compare every single record, which is what we were trying to avoid in the first place. We use the the (cosine of TF/IDF weighted word vectors)[http://en.wikipedia.org/wiki/Vector_Space_Model].
+In order to build canopies, we need a distance that we can compute without have to compare every single record, which is what we were trying to avoid in the first place. We use the the [cosine of TF/IDF weighted word vectors](http://en.wikipedia.org/wiki/Vector_Space_Model).
 
 ## Combining blocking rules
 If it's good to put define blocks of records that share the same 'city' field, it might be even better to block record that share BOTH the 'city' field AND 'zip code' field. Dedupe tries these cross-field blocks. These combinations blocks are called disjunctive blocks.
