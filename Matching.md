@@ -55,3 +55,6 @@ Basically, Dedupe keeps track of bunch of unlabeled pairs and it's currently lea
 
 Dedupe picks this most uncertain pair of records about and asks the user to decide. Once it gets this label, it relearns the weights. With these new weights, there will now be a different record pair that Dedupe is most uncertain about, and that's the next one the user will be asked to label.
 
+## Other field distances
+Right now we have only implemented a string metric as our measure of the distances between fields. Dedupe can be extended to use other string metrics or other distance measures. For example, if records had reliable geographic point information, we could define a field distance that was the distance between two goegraphic points.
+
