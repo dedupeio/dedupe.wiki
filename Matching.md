@@ -61,3 +61,4 @@ Dedupe picks this most uncertain pair of records about and asks the user to deci
 Right now we have only implemented a string metric as our measure of the distances between fields. Dedupe can be extended to use other string metrics or other distance measures. For example, if records had reliable geographic point information, we could define a field distance that was the distance between two geographic points.
 
 __Next:__ [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Blocking)
+__Home:__ [Dedupe overview](https://github.com/open-city/dedupe/wiki/Home/_edit)
