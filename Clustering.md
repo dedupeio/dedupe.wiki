@@ -8,8 +8,11 @@ The probability that A and B are duplicates is 60%, the probability that B and C
 
 Let's say that everything is going perfectly and its 36%, which suggests that A and C should maybe not be considered duplicates. Okay, then should say that A and B are a duplicate pair and C is a distinct record or that A is the distinct record and that B and C are duplicates?
 
-Well... these are thorny problems and we tried solving them a few different ways. In the end, we found that hierarchical clustering with centroid linkage gave us the best results. Unfortunately, a much more principled answer does not exist because we the estimated pairwise probabilities are not transitive.
+Well... these are thorny problems and we tried solving them a few different ways. In the end, we found that hierarchical clustering with centroid linkage gave us the best results. What this algorithm does say that all points within some distance of centroid are part of the same group. So, in this example B would be the centroid, and A, B, C and would all be put in the same group. 
 
+Unfortunately, a much more principled answer does not exist because we the estimated pairwise probabilities are not transitive.
+
+Clustering the groups depends on us setting a threshold for group membership--the distance of the points to the centroid. Depending on how we choose that threshold, we'll get very different groups, and [we will want to choose this threshold wisely](Precision-Recall).
 
 
 
