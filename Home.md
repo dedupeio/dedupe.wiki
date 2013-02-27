@@ -25,7 +25,7 @@ If all of the above steps are not perfect, and they won't be, we'll end up sayin
 We get into more details on all of this below:
 
 ## Table of Contents
-* [Matching records](https://github.com/open-city/dedupe/wiki/Matching)
-* [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Blocking)
-* [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Clustering)
-* [Choosing a good threshold](https://github.com/open-city/dedupe/wiki/Precision-Recall)
+* [Matching records](https://github.com/open-city/dedupe/wiki/Matching-records)
+* [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Making-smart-comparisons)
+* [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
+* [Choosing a good threshold](https://github.com/open-city/dedupe/wiki/Choosing-a-good-threshold)
