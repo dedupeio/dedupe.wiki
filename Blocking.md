@@ -1,4 +1,4 @@
-Say we have magic function that takes in a pair of records and always returns a `False` if a pair of records are distinct and `True' if a pair of records refer the the same person or organization.
+Say we have magic function that takes in a pair of records and always returns a `False` if a pair of records are distinct and `True` if a pair of records refer the the same person or organization.
 
 Let's say that this function was pretty slow. It always took one second to return.
 
@@ -18,32 +18,32 @@ In real world data, nearly all possible pairs of records are not duplicates.
 In this four record example below, only two pairs of records are duplicates (the first two and the last two), while there are four unique pairs of records that are not duplicates. This typical fraction of true duplicate pairs gets very small, very quickly as the length of a dataset grows.
 
 
-    first name | last name | address                  | phone        |
-    ------------------------------------------------------------------
-    bob        | roberts   | 1600 pennsylvania ave.   | 555-0123     |
-    Robert     | Roberts   | 1600 Pensylvannia Avenue |              |
-    steve      | Jones     | 123 Cowabunga Lane       | 555-0000     |
-    Stephen    | Janes     | 123 Cawabunga Ln         | 444-555-0000 |
+    first name | last name | address                  | phone        | record_id|
+    -----------------------------------------------------------------------------
+    bob        | roberts   | 1600 pennsylvania ave.   | 555-0123     | 1        |
+    Robert     | Roberts   | 1600 Pensylvannia Avenue |              | 2        |
+    steve      | Jones     | 123 Cowabunga Lane       | 555-0000     | 3        |
+    Stephen    | Janes     | 123 Cawabunga Ln         | 444-555-0000 | 4        |
 
 If we could only compare records that were true duplicates we would not run into the explosion of comparisons. Of course if already knew where the true duplicates were, we wouldn't need to compare any individual records. Unfortunately we don't but we do quite well if just compare records that were somewhat similar.
 
 ## Blocking
 Duplicate records almost always share some *thing* in common. If we define groups of data that share some thing and only compare the records in that group, or *block*, then we can dramatically reduce the number of comparisons we will make. If define these blocks well, then we will make very few comparisons and still have confidence that will compare records that truly are duplicates.
 
-This task is called blocking, and we approach it in tow ways: predicate blocks and canopies.
+This task is called blocking, and we approach it in two ways: predicate blocks and canopies.
 
 ### Predicate blocks
-We do this approximate matching by creating a set of rules that are easy to calculate than a full comparison. This could be something like "the first 3 characters are 'abc'" or "the word 'chicago' is present in the address field".
+A predicate block is a block of records that all share some features produced by a relatively simple functions called a predicates.
 
-Dedupe tries a bunch of these rules out on your training data and figures out which ones fit the best. It then splits your data up in to a bunch of buckets (usually no bigger than a few hundred records) based on them. Once we've broken the problem down in to these smaller problems, n^2 is no longer a problem.
+Predicates are functions that take in a record field and output a set of features of that field. These features could be something like "the first 3 characters of the field" or "every word in the field".
 
-### Predicate type blocks
-The simple examples given above are called predicate blocks. 
+So if we used our "first 3 character" predicated on the address field above we would have two blocks
 
-* __the first 3 characters are 'abc'__ is an example of a 'same three char start' predicate
-* __the word 'chicago' is present in the address field__ is an example of a 'token field' predicate.
+    {'160' : (1,2) # tuple of record_ids
+     '123' : (3,4)
+     } 
 
-Others include:
+Others simple predicates we use include:
 * whole field
 * token field
 * common integer
@@ -54,15 +54,17 @@ Others include:
 * common four gram
 * common six gram
 
-#### TF/IDF
-Dedupe also supports [TF/IDF](http://en.wikipedia.org/wiki/Tf%E2%80%93idf) predicates. It is similar to the 'token field' predicate, but rather indicates how important a word is in a document given a corpus of files. 
+### Canopies
+Dedupe also uses another way of producing blocks called canopies, which (was developed by Andrew McCallum, Kamal Nigamy, and Lyle Ungar)[http://www.kamalnigam.com/papers/canopy-kdd00.pdf]. 
 
-Based on Bilenko's research, we've found that the TF/IDF predicate is one of the best for identifying similar blocks.
+Here's the basic idea: We start with the first record in our data. We add it to a new canopy group and call it the target record. We then go through the rest of the records. If a record is close enough to target record then we add it to the canopy group. Once we have passed through the data, we find the next record that was not assigned to a canopy and this become our target record for a new canopy and we repeat the process until every record is part of a canopy.
+
+In order to build canopies, we need a distance that we can compute without have to compare every single record, which is what we were trying to avoid in the first place. We use the the (cosine of TF/IDF weighted word vectors)[http://en.wikipedia.org/wiki/Vector_Space_Model].
+
+## Combining blocking rules
+If it's good to put define blocks of records that share the same 'city' field, it might be even better to block record that share BOTH the 'city' field AND 'zip code' field. Dedupe tries these cross-field blocks. These combinations blocks are called disjunctive blocks.
 
 ## Learning good blocking rules for given data
-Once you've given dedupe some training input, it will use it to find the best blocking rules to match your data. 
+Dedupe comes with a long set of predicate blocks and can create canopies for any field. When these are combined dedupe have hundreds of possible blocking rules to choose from. We will want to find a small set of these rules that minimizes the number of distinct records in a block while ensuring that nearly all true duplicates are in some block. 
 
-### Disjunctive Blocking
-
-### Greedy algorithm
-Since we would like to consider an large number of possible ways of blocking, we use a greedy algorithm, particularly [Chvatal's Greedy Set-Cover algorithm](http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf).
+While we approach this problem by using greedy algorithm, particularly [Chvatal's Greedy Set-Cover algorithm](http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf). With a set of pairs that are labeled as distinct pairs or duplicate pairs, and we try to find the best set of predicates.
