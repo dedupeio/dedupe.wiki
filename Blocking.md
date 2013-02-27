@@ -2,7 +2,7 @@ Say we have magic function that takes in a pair of records and always returns a 
 
 Let's say that this function was pretty slow. It always took one second to return.
 
-How long would it take to duplicate a thousand records?
+How long would it take to duplicate a thousand records? $$x_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2b}.$$
 
 Within a data set of thousand records, there are <sup>1,000&times;999</sup>&frasl;<sub>10</sub> = 499,500 unique possible pair of records. If we compared all of them using our magic function it would take six days.
 
