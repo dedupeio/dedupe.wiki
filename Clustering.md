@@ -1,3 +1,20 @@
+Once we have calculated the probability that pairs of record are duplicates or not, we still have a kind of thorny problem because it's not just pairs of records that can be duplicates. Three, four, thousands of records could all refer to the same organization, but we only have pairwise measures.
+
+Let's say we have measured the following pairwise probabilities between records A, B, and C.
+
+    A -- 0.6 -- B -- 0.6 -- C 
+
+The probability that A and B are duplicates is 60%, the probability that B and C are duplicates is 60%, but what is the probability that A and C is 60%? 
+
+Let's say that everything is going perfectly and its 36%, which suggests that A and C should maybe not be considered duplicates. Okay, then should say that A and B are a duplicate pair and C is a distinct record or that A is the distinct record and that B and C are duplicates?
+
+Well... these are thorny problems and we tried solving them a few different ways. In the end, we found that hierarchical clustering with centroid linkage gave us the best results. Unfortunately, a much more principled answer does not exist because we the estimated pairwise probabilities are not transitive.
+
+
+
+
+
+
 # Problem of going from pairwise comparisons to grouping duplicates
 # Centroid higherarchical clustering defines a circle of radius = threshold (why that's a good thing)
 # Problem significantly simplifed by only clustering connected components
