@@ -46,7 +46,9 @@ Also, I really would rather not have to set the weights by hand every time. It c
 
 Fortunately, we can solve both problems with a technique called regularized logistic regression. If we supply pairs of records that we label as either being duplicates or distinct, then Dedupe will learn a set of weights such that the record distance can easily be transformed into our best estimate of the probability that a pair of records are duplicates. 
 
-## Active learning
+Once we have learned these good weights, we want to use them to find which records are duplicates. But turns out that doing this the naive way will usually not work, and (we'll have to something smarter)[Blocking].
+
+### Active learning
 In order to learn those weights, Dedupe needs example pairs with labels. Most of the time, we will need people to supply those labels.
 
 But the whole point of Dedupe is to save people's time, and that includes making good use of your labeling time so we use an approach called Active Learning.
@@ -55,6 +57,7 @@ Basically, Dedupe keeps track of bunch of unlabeled pairs and it's currently lea
 
 Dedupe picks this most uncertain pair of records about and asks the user to decide. Once it gets this label, it relearns the weights. With these new weights, there will now be a different record pair that Dedupe is most uncertain about, and that's the next one the user will be asked to label.
 
-## Other field distances
-Right now we have only implemented a string metric as our measure of the distances between fields. Dedupe can be extended to use other string metrics or other distance measures. For example, if records had reliable geographic point information, we could define a field distance that was the distance between two goegraphic points.
+### Other field distances
+Right now we have only implemented a string metric as our measure of the distances between fields. Dedupe can be extended to use other string metrics or other distance measures. For example, if records had reliable geographic point information, we could define a field distance that was the distance between two geographic points.
+
 
