@@ -8,7 +8,7 @@ Within a data set of thousand records, there are <sup>1,000&times;999</sup>&fras
 
 But, one second is a **long** time, let's say we sped it up so that we can make 10,000 comparisons per second. Now we can get through our thousand record long dataset in less than a minute
 
-Feeling good about our super fast comparison function, let's take on a data set of 10,000 records. Now there are <sup>100,000&times;99,999</sup>&frasl;<sub>10</sub> = 4,999,950,000 unique possible pairs. If compare all of them with our super fast comparison function, it will take six days again.
+Feeling good about our super fast comparison function, let's take on a data set of 100,000 records. Now there are <sup>100,000&times;99,999</sup>&frasl;<sub>10</sub> = 4,999,950,000 unique possible pairs. If compare all of them with our super fast comparison function, it will take six days again.
 
 If we want to work with moderately sized data, we have to find a of making fewer comparisons.
 		
