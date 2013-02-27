@@ -68,3 +68,5 @@ If it's good to put define blocks of records that share the same 'city' field, i
 Dedupe comes with a long set of predicate blocks and can create canopies for any field. When these are combined dedupe have hundreds of possible blocking rules to choose from. We will want to find a small set of these rules that minimizes the number of distinct records in a block while ensuring that nearly all true duplicates are in some block. 
 
 While we approach this problem by using greedy algorithm, particularly [Chvatal's Greedy Set-Cover algorithm](http://www.cs.ucr.edu/~neal/Papers/Young08SetCover.pdf). With a set of pairs that are labeled as distinct pairs or duplicate pairs, and we try to find the best set of predicates.
+
+__Back:__ [Matching records](https://github.com/open-city/dedupe/wiki/Matching-records) | __Next:__ [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
