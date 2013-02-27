@@ -38,16 +38,20 @@ The major advantage of comparing field by field is that we don't have to treat e
 
 
 ## Setting weights and making decisions
+Say we set our record_distance to be this weighted sum of field distances, just as we had above. Let's say we calculated the record_distance and we found that it was the beautiful number __8__. 
 
-roberts 1600 pennsylvania ave. 555-0123',
-                                      'Robert Roberts 1600 Pensylvannia Avenue')
+That number, by itself, is not that helpful. Ultimately, we are trying to decide whether a pair of records are duplicates, and I'm not sure what decision I should make if I see an 8. Does an 8 mean that the pair of records are really similar or really far apart, likely or unlikely to be duplicates. We'd like to define the record distances so that we can look at the number and know whether to decide whether it's a duplicate.
 
+Also, I really would rather not have to set the weights by hand every time. It can be very tricky to know which fields are going to matter and even if I know that some fields are more important I'm not sure how to quantify it (is it 2 times more important or 1.3 times)?
 
+Fortunately, we can solve both problems with a technique called regularized logistic regression. If we supply pairs of records that we label as either being duplicates or distinct, then Dedupe will learn a set of weights such that the record distance can easily be transformed into our best estimate of the probability that a pair of records are duplicates. 
 
-## Problem of deciding when records are duplicates
-## Idea of similarity or distances between strings
-## Choosing a threshold
-## Comparing field by field
-## Problem of learning weights of fields
-## Regularized logistic regression
+## Active learning
+In order to learn those weights, Dedupe needs example pairs with labels. Most of the time, we will need people to supply those labels.
+
+But the whole point of Dedupe is to save people's time, and that includes making good use of your labeling time so we use an approach called Active Learning.
+
+Basically, Dedupe keeps track of bunch of unlabeled pairs and it's currently learned weights. At any time, there will be record Dedupe will believe have a near a 50/50 chance of being a duplicate or distinct. If Dedupe will learn more from seeing the label of this most uncertain of pairs then getting a label for any other record. 
+
+Dedupe picks this most uncertain pair of records about and asks the user to decide. Once it gets this label, it relearns the weights. With these new weights, there will now be a different record pair that Dedupe is most uncertain about, and that's the next one the user will be asked to label.
 
