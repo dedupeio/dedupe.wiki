@@ -7,3 +7,5 @@ Typically, the way that we find that threshold is by looking at the true precisi
 The labeled examples that we make with Dedupe are not at all representative, and that's by design. Through active learning we are not trying to find the most representative data examples, but the ones will learn the most about.
 
 The approach we take is to take a random sample of blocked data, and then calculate the pairwise probability that records will be duplicates within each block. From these probabilities we can calculated the expected number of duplicates and distinct pairs, so we can calculate the expected precision and recall. 
+
+__Back:__ [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
