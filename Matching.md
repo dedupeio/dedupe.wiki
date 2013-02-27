@@ -7,7 +7,7 @@ If you look at the following two records, you might think it's pretty clear that
 
 However, I bet it would be pretty hard for you to explicitly write down all the reasons why you think these records are about the same Mr. Roberts. 
 
-## Record Similarity
+## Record similarity
 One way that people have approached this problem is by saying that records that are more similar
 are more likely to be duplicates. That's a good first step, but then we have to precisely define what we mean for two records to be similar. 
 
@@ -15,7 +15,7 @@ The default way that we do this in Dedupe is to use what's called a string metri
 
 There are lots of different string metrics, and we actually use a metric called the [Affine Gap Distance](Affine Gap Distance), which is a variation on the Hamming distance.
 
-## Record by Record or Field by Field
+## Record by record or field by field
 When we are calculating whether two records are similar we could treat each record as if it was a long string. 
 
     record_distance = string_distance('bob roberts 1600 pennsylvania ave. 555-0123',
