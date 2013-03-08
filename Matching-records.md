@@ -53,7 +53,7 @@ In order to learn those weights, Dedupe needs example pairs with labels. Most of
 
 But the whole point of Dedupe is to save people's time, and that includes making good use of your labeling time so we use an approach called Active Learning.
 
-Basically, Dedupe keeps track of bunch of unlabeled pairs and it's currently learned weights. At any time, there will be record Dedupe will believe have a near a 50/50 chance of being a duplicate or distinct. If Dedupe will learn more from seeing the label of this most uncertain of pairs then getting a label for any other record. 
+Basically, Dedupe keeps track of bunch of unlabeled pairs and it's currently learned weights. At any time, there will be record Dedupe will believe have a near a 50/50 chance of being a duplicate or distinct. Dedupe will learn more from seeing the label of this most uncertain of pairs then getting a label for any other record. 
 
 Dedupe picks this most uncertain pair of records about and asks the user to decide. Once it gets this label, it relearns the weights. With these new weights, there will now be a different record pair that Dedupe is most uncertain about, and that's the next one the user will be asked to label.
 
