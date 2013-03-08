@@ -11,7 +11,7 @@ However, I bet it would be pretty hard for you to explicitly write down all the 
 One way that people have approached this problem is by saying that records that are more similar
 are more likely to be duplicates. That's a good first step, but then we have to precisely define what we mean for two records to be similar. 
 
-The default way that we do this in Dedupe is to use what's called a string metric. A string metric is an way of taking two strings and returning a number that is low if the strings are similar and high if they are dissimilar. One famous string metric is called the Hamming distance. It counts the number of substitutions that must be made to turn one string into another. For example, `roberts` and `Roberts` would have Hamming distance of 0 because we have to substitute `r` for `R` in order to turn `roberts` into `Roberts`.  
+The default way that we do this in Dedupe is to use what's called a string metric. A string metric is an way of taking two strings and returning a number that is low if the strings are similar and high if they are dissimilar. One famous string metric is called the Hamming distance. It counts the number of substitutions that must be made to turn one string into another. For example, `roberts` and `Roberts` would have Hamming distance of 1 because we have to substitute `r` for `R` in order to turn `roberts` into `Roberts`.  
 
 There are lots of different string metrics, and we actually use a metric called the [Affine Gap Distance](Affine Gap Distance), which is a variation on the Hamming distance.
 
