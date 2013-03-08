@@ -1,4 +1,4 @@
-Say we have magic function that takes in a pair of records and always returns a `False` if a pair of records are distinct and `True` if a pair of records refer the the same person or organization.
+Say we have magic function that takes in a pair of records and always returns a `False` if a pair of records are distinct and `True` if a pair of records refer to the same person or organization.
 
 Let's say that this function was pretty slow. It always took one second to return.
 
