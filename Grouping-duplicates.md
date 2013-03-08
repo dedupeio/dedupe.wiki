@@ -4,7 +4,7 @@ Let's say we have measured the following pairwise probabilities between records 
 
     A -- 0.6 -- B -- 0.6 -- C 
 
-The probability that A and B are duplicates is 60%, the probability that B and C are duplicates is 60%, but what is the probability that A and C is 60%? 
+The probability that A and B are duplicates is 60%, the probability that B and C are duplicates is 60%, but what is the probability that A and C are duplicates?
 
 Let's say that everything is going perfectly and we can say there's a 36% probability that A and C are duplicates. It looks like we would be better off saying that A and C should maybe not be considered duplicates. 
 
