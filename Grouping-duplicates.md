@@ -12,7 +12,7 @@ Okay, then should we say that A and B are a duplicate pair and C is a distinct r
 
 Well... these are thorny problems and we tried solving them a few different ways. In the end, we found that hierarchical clustering with centroid linkage gave us the best results. What this algorithm does is say that all points within some distance of centroid are part of the same group. In this example B would be the centroid, and A, B, C and would all be put in the same group. 
 
-Unfortunately, a much more principled answer does not exist because we the estimated pairwise probabilities are not transitive.
+Unfortunately, a much more principled answer does not exist because the estimated pairwise probabilities are not transitive.
 
 Clustering the groups depends on us setting a threshold for group membership--the distance of the points to the centroid. Depending on how we choose that threshold, we'll get very different groups, and [we will want to choose this threshold wisely](Precision-Recall).
 
