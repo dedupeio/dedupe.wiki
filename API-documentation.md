@@ -13,7 +13,7 @@ Public methods:
 Load or initialize a data model.
 
 #### Example
-```
+```python
 # initialize from a settings file
 deduper = dedupe.Dedupe(settings_file)
 
