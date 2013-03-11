@@ -16,7 +16,9 @@ Load or initialize a data model.
 ```python
 # initialize from a settings file
 deduper = dedupe.Dedupe('my_learned_settings')
-
+```
+or
+```python
 # initialize from a defined set of fields
 fields = {
         'Site name': {'type': 'String'},
@@ -63,13 +65,20 @@ Learn field weights from file of labeled examples or round of
 interactive labeling.
 
 #### Example usage
-```python
 
+See our [CSV](http://open-city.github.com/dedupe/doc/csv_example.html) and [MySQL](http://open-city.github.com/dedupe/doc/mysql_example.html) examples for methods of creating a data dictionary `data_d`
+```python
 # given data_d, a list of frozndicts, grab a sample
+# see CSV example
 data_sample = dedupe.dataSample(data_d, 150000)
 
 # load training data from an existing file
 deduper.train(data_sample, 'my_training')
+```
+or
+```python
+# given data_d, a list of frozndicts, grab a sample
+data_sample = dedupe.dataSample(data_d, 150000)
 
 # train with active learning and human input
 deduper.train(data_sample, dedupe.training.consoleLabel)
