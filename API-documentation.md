@@ -12,7 +12,7 @@
 ## <a id='init'></a>\__init\__(init=None)
 Load or initialize a data model.
 
-#### Example usage
+### Example usage
 ```python
 # initialize from a settings file
 deduper = dedupe.Dedupe('my_learned_settings')
@@ -30,11 +30,12 @@ fields = {
 deduper = dedupe.Dedupe(fields)
 ```
 
-#### Keyword arguments
+### Keyword arguments
 
 `init`
 A field definition or a file location for a settings file.
 
+### Additional detail
 A field definition is a dictionary where the keys are the fields
 that will be used for training a model and the values are the
 field specification
@@ -64,7 +65,7 @@ file see the method writeSettings.
 Learn field weights from file of labeled examples or round of 
 interactive labeling.
 
-#### Example usage
+### Example usage
 
 See our [CSV](http://open-city.github.com/dedupe/doc/csv_example.html) and [MySQL](http://open-city.github.com/dedupe/doc/mysql_example.html) examples for methods of creating a data dictionary `data_d`
 ```python
@@ -84,13 +85,14 @@ data_sample = dedupe.dataSample(data_d, 150000)
 deduper.train(data_sample, dedupe.training.consoleLabel)
 ```
 
-#### Keyword arguments
+### Keyword arguments
 `data_sample`
 A sample of record pairs.
 
 `training_source`
 Either a path to a file of labeled examples or a labeling function.
 
+### Additional detail
 In the sample of record_pairs, each element is a tuple of two
 records. Each record is, in turn, a tuple of the record's key and
 a record dictionary.
@@ -159,12 +161,12 @@ Returns a function that takes in a record dictionary and
 returns a list of blocking keys for the record. We will
 learn the best blocking predicates if we don't have them already.
 
-#### Example usage
+### Example usage
 ```python
 blocker = deduper.blockingFunction()
 ```
 
-#### Keyword arguments
+### Keyword arguments
 `ppc`
 Limits the Proportion of Pairs Covered that we allow a
 predicate to cover. If a predicate puts together a fraction
@@ -193,12 +195,12 @@ Returns the threshold that maximizes the expected F score,
 a weighted average of precision and recall for a sample of
 blocked data. 
 
-#### Example usage
+### Example usage
 ```python
 threshold = deduper.goodThreshold(blocked_data, recall_weight=2)
 ```
 
-#### Keyword arguments
+### Keyword arguments
 
 `blocks`
 Sequence of tuples of records, where each
@@ -215,12 +217,12 @@ to 2.
 Partitions blocked data and returns a list of clusters, where
 each cluster is a tuple of record ids
 
-#### Example usage
+### Example usage
 ```python
 clustered_dupes = deduper.duplicateClusters(blocked_data, threshold)
 ```
 
-#### Keyword arguments
+### Keyword arguments
 
 `blocks`
 Sequence of tuples of records, where each
@@ -240,12 +242,12 @@ will increase precision.
 Write a settings file that contains the 
 data model and predicates
 
-#### Example usage
+### Example usage
 ```python
 deduper.writeSettings('my_learned_settings')
 ```
 
-#### Keyword arguments
+### Keyword arguments
 
 `file_name`
 Path to file.
@@ -253,12 +255,12 @@ Path to file.
 ## <a id='writeTraining'></a>writeTraining(file_name)
 Write to a json file that contains labeled examples.
 
-#### Example usage
+### Example usage
 ```python
 deduper.writeTraining('my_training')
 ```
 
-#### Keyword arguments
+### Keyword arguments
 
 `file_name`
 Path to a json file.
