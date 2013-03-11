@@ -1,6 +1,4 @@
-## Dedupe class
-
-#### Public methods
+### Dedupe
 * [\__init\__](#wiki-init)
 * [train](#wiki-train)
 * [blockingFunction](#wiki-blockingFunction)
@@ -8,6 +6,12 @@
 * [duplicateClusters](#wiki-duplicateClusters)
 * [writeSettings](#wiki-writeSettings)
 * [writeTraining](#wiki-writeTraining)
+
+### Convenience
+* [dataSample](#wiki-dataSample)
+* [blockData](#wiki-blockData)
+
+# Dedupe
 
 ## <a id='init'></a>\__init\__(init=None)
 Load or initialize a data model.
@@ -67,7 +71,7 @@ interactive labeling.
 
 ### Example usage
 
-See our [CSV](http://open-city.github.com/dedupe/doc/csv_example.html) and [MySQL](http://open-city.github.com/dedupe/doc/mysql_example.html) examples for methods of creating a data dictionary `data_d`
+See our [CSV](http://open-city.github.com/dedupe/doc/csv_example.html) and [MySQL](http://open-city.github.com/dedupe/doc/mysql_example.html) examples for methods of creating a data dictionary `data_d`. To create a data sample, see the [dataSample documentation](#wiki-dataSample).
 ```python
 # given data_d, a list of frozndicts, grab a sample
 # see CSV example
@@ -264,3 +268,37 @@ deduper.writeTraining('my_training')
 
 `file_name`
 Path to a json file.
+
+# Convenience
+
+## <a id='dataSample'></a>dataSample(data, sample_size)
+Randomly sample pairs of records from a data dictionary
+
+### Example usage
+```python
+data_sample = dedupe.dataSample(data_d, 150000)
+```
+
+### Keyword arguments
+
+`data_d`
+A dictionary-like object indexed by record ID where the values are dictionaries representing records.
+
+`sample_size`
+Number of record tuples to return. 150,000 is typically a good size.
+
+## <a id='blockData'></a>blockData(data_d, blocker)
+Takes in a data dictionary and a blockingFunction and returns blocks of data to be compared.
+
+### Example usage
+```python
+blocked_data = dedupe.blockData(data_d, blocker)
+```
+
+### Keyword arguments
+
+`data_d`
+A dictionary-like object indexed by record ID where the values are dictionaries representing records.
+
+`blocker`
+A [blockingFunction](#wiki-blockingFunction) object.
