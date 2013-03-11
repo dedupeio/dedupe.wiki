@@ -6,8 +6,8 @@
 * [blockingFunction](#wiki-blockingFunction)
 * [goodThreshold](#wiki-goodThreshold)
 * [duplicateClusters](#wiki-duplicateClusters)
-* [writeTraining](#wiki-writeTraining)
 * [writeSettings](#wiki-writeSettings)
+* [writeTraining](#wiki-writeTraining)
 
 ## <a id='init'></a>\__init\__(self, init=None)
 Load or initialize a data model.
