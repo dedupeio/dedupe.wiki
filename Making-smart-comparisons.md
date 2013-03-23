@@ -4,7 +4,7 @@ Let's say that this function was pretty slow. It always took one second to retur
 
 How long would it take to duplicate a thousand records?
 
-Within a data set of thousand records, there are <sup>1,000&times;999</sup>&frasl;<sub>10</sub> = 499,500 unique possible pair of records. If we compared all of them using our magic function it would take six days.
+Within a data set of thousand records, there are <sup>1,000&times;999</sup>&frasl;<sub>2</sub> = 499,500 unique possible pair of records. If we compared all of them using our magic function it would take six days.
 
 But, one second is a **long** time, let's say we sped it up so that we can make 10,000 comparisons per second. Now we can get through our thousand record long dataset in less than a minute
 
