@@ -90,7 +90,7 @@ Field definition:
 #### LatLong
 A 'LatLong' type field must have as its key a name of a field as 
 it appears in the data dictionary, at 'type' declaration. LatLong 
-fields are compared using the (Haversine Formulat)[http://en.wikipedia.org/wiki/Haversine_formula]. 
+fields are compared using the [Haversine Formula](http://en.wikipedia.org/wiki/Haversine_formula). 
 A 'LatLong' type field must consist of tuples of floats corresponding to a latitude and a longitude. If data is missing, this should be represented by a tuple of 0s ```(0.0, 0.0)```
 
 
