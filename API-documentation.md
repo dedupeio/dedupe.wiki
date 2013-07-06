@@ -1,5 +1,5 @@
 ### Dedupe
-* [\__init\__](#wiki-init)
+* [Defining a model](#wiki-init)
 * [train](#wiki-train)
 * [blockingFunction](#wiki-blockingFunction)
 * [goodThreshold](#wiki-goodThreshold)
@@ -13,7 +13,7 @@
 
 # Dedupe
 
-## <a id='init'></a>Defining a model(init=None)
+## <a id='init'></a>Defining a model, __init__(init=None)
 Load or initialize a data model.
 
 ### Example usage
