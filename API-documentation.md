@@ -57,7 +57,7 @@ Field types include
 #### String Types
 A 'String' type field must have as its key a name of a field
 as it appears in the data dictionary and a type declaration
-ex. `{'Phone': {type: 'String'}}` The string type expects fields to be of class string.
+ex. `{'Phone': {type: 'String'}}` The string type expects fields to be of class string. Missing data should be represented as an empty string ```''```
 
 String types are compared using [affine gap string distance](http://en.wikipedia.org/wiki/Gap_penalty#Affine).
 
@@ -98,16 +98,45 @@ A 'LatLong' type field must consist of tuples of floats corresponding to a latit
 {'Location': {'type': 'LatLong'}} 
 ```
 
+#### Set
+A 'Set' type field must have as its key a name of a field as it appears in the data dictionary, at 'type' declaration. Set fields are compares sets using the [Jaccard index](http://en.wikipedia.org/wiki/Jaccard_index). Missing data is on implemented for this field type.
 
+```python
+{'Co-authors': {'type': 'Set'}} 
+```
+
+#### Interaction
+An interaction type field can have as it's key any name you choose, a 'type' declaration, and an 'Interaction Fields' declaration. An interaction field multiplies the values of the declared fields. 
+
+The 'Interaction Fields' must be a sequence of names of other fields you have defined in your field definition. 
+
+```python
+{'Name'    : {'type', 'String'}, 
+ 'Zip'     : {'type': 'Custom', 
+              'comparator' : sameOrNotComparator},
+ 'Name-Zip : {'type': 'Interaction', 
+              'Interaction Fields' : ['Name', 'Zip]}} 
+```
+
+### Missing Data
+If a field has missing data, you can set ``'Has Missing' : True``` in the field definition. This creates a new field that representing whether the data was present or not and zeros out the missing data. If there is missing data, but you did not declare ``'Has Missing' : True``` then the missing data will simply be zeroed out.
+
+If you define an an interaction with a field that you declared to have missing data, then ```Has Missing : True``` will also be set for the Interaction field.
+
+###
 Longer example of a field definition:
 
 ```python
-fields = {'name':       {'type': 'String'},
-          'address':    {'type': 'String'},
-          'city':       {'type': 'String'},
-          'cuisine':    {'type': 'String'}
+fields = {'name'         : {'type' : 'String'},
+          'address'      : {'type' : 'String'},
+          'city'         : {'type' : 'String'},
+          'zip'          : {'type' : 'Custom', 'comparator' : sameOrNotComparator},
+          'cuisine'      : {'type' : 'String', 'Has Missing': True}
+          'name-address' : {'type' : 'Interaction', 'Interaction Fields' : ['name', 'city']}
           }
 ```
+
+
 
 ## <a id='train'></a>train(data_sample, training_source=None)
 Learn field weights from file of labeled examples or round of 
