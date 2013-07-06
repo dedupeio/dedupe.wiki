@@ -1,3 +1,6 @@
+* [API Documentation](https://github.com/open-city/dedupe/wiki/API-documentation)
+
+# Introduction to dedupe
 ## Problems with real-world data
 Journalists, academics, and businesses work hard to get big masses of data to learn about what people or organizations are doing. Unfortunately, once we get the data, we often can't answer our questions because we can't tell who is who.
 
