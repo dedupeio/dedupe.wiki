@@ -13,7 +13,7 @@
 
 # Dedupe
 
-## <a id='init'></a>\__init\__(init=None)
+## <a id='init'></a>Defining a model(init=None)
 Load or initialize a data model.
 
 ### Example usage
