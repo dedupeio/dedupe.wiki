@@ -174,7 +174,7 @@ In the sample of record_pairs, each element is a tuple of two
 records. Each record is, in turn, a tuple of the record's key and
 a record dictionary.
 
-In in the record dictionary the keys are the names of the
+In the record dictionary the keys are the names of the
 record field and values are the record values.
 
 For example, a data_sample with only one pair of records,
