@@ -118,6 +118,70 @@ The 'Interaction Fields' must be a sequence of names of other fields you have de
               'Interaction Fields' : ['Name', 'Zip]}} 
 ```
 
+#### Categorical
+Categorical variables are useful when you are dealing with qualitatively different types of things. For example, you may have data on businesses and you find that taxi cab businesses tend to have very similar names but law firms don't. Categorical variables would let you indicate whether two records are both taxi companies, both law firms, or one of each. 
+
+Dedupe would represents these three possibilities using two dummy variables:
+
+```
+taxi-taxi      0 0
+lawyer-lawyer  1 0
+taxi-lawyer    0 1
+```
+
+A categorical field declaration must include a list of all the different strings that you want to treat
+as different categories. 
+
+So if you data looks like this
+```
+'Name'          'Business Type'
+AAA Taxi        taxi
+AA1 Taxi        taxi
+Hindelbert Esq  lawyer
+```
+You would create a definition like:
+
+```python
+{'Business Type'    : {'type', 'Categorical',
+                       'Categories' : ['taxi', 'lawyer']}}
+```
+
+#### Source
+Usually different data sources vary in how many duplicates are contained within them and the patterns that make two pairs of records likely to be duplicates. If you are trying to link records from more than one data set, it can be useful to take these differences into account. 
+
+If your data has a field that indicates its source, something like
+
+```
+'Name'         'Source'
+John Adams     Campaign Contributions
+John Q. Adams  Lobbyist Registration
+John F. Adams  Lobbyist Registration
+```
+
+You can take these sources into account by the following field definition. 
+
+```python
+{'Source'    : {'type', 'Source',
+                'Categories' : ['Campaign Contributions', 'Lobbyist Registration']}}
+```
+
+Dedupe will create a categorical variable for the source and then cross-interact it with all the other variables. This has the effect of letting dedupe learn three different models at once. Let's say that we had defined another variable called name. Then our total model would have the following fields
+
+```
+bias
+Name
+Source
+Source:Name
+different sources
+different sources:Name
+```
+`Bias + Name` would predict the probability that a pair of records were duplicates if both records were from `Campaign Contributions`.
+
+`Bias + Source + Name + Source:Name` would predict the probability that a pair of records were duplicates if both records were from `Lobbyist Registration`
+
+`Bias + different sources + Name + different sources:Name` would predict the probability that a pair of records were duplicates if one record was from each of the two sources.
+
+
 ### Missing Data
 If a field has missing data, you can set ```'Has Missing' : True``` in the field definition. This creates a new, additional field representing whether the data was present or not and zeros out the missing data. If there is missing data, but you did not declare ```'Has Missing' : True``` then the missing data will simply be zeroed out.
 
