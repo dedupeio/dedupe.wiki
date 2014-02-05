@@ -1,15 +1,57 @@
+### 
+
 ### Dedupe
-* [Defining a model](#wiki-init)
+* [Defining a model](#wiki-init-dedupe-active)
+* [sample](#wiki-sample-dedupe)
+* [uncertainPair](#wiki-uncertainPair)
+* [markPairs](#wiki-markPairs)
 * [train](#wiki-train)
-* [blockingFunction](#wiki-blockingFunction)
-* [goodThreshold](#wiki-goodThreshold)
-* [duplicateClusters](#wiki-duplicateClusters)
+* [threshold](#wiki-threshold-dedupe)
+* [match](#wiki-match-dedupe) 
+* [readTraining](#wiki-readTraining)
 * [writeSettings](#wiki-writeSettings)
 * [writeTraining](#wiki-writeTraining)
+* [blockedPairs(#wiki-blockedPairs)
+* [thresholdBlocks](#wiki-thresholdBlocks)
+* [matchBlocks](#wiki-matchBlocks)
+
+### StaticDedupe
+* [Loading settings](#wiki-init-dedupe-static)
+* [threshold](#wiki-threshold-dedupe)
+* [match](#wiki-match-dedupe) 
+* [blockedPairs(#wiki-blockedPairs)
+* [thresholdBlocks](#wiki-thresholdBlocks)
+* [matchBlocks](#wiki-matchBlocks)
+
+### RecordLink
+* [Defining a model](#wiki-init-recordlink-active)
+* [sample](#wiki-sample-recordlink)
+* [uncertainPair](#wiki-uncertainPair)
+* [markPairs](#wiki-markPairs)
+* [train](#wiki-train)
+* [threshold](#wiki-threshold-recordlink)
+* [match](#wiki-match-recordlink) 
+* [readTraining](#wiki-readTraining)
+* [writeSettings](#wiki-writeSettings)
+* [writeTraining](#wiki-writeTraining)
+* [blockedPairs(#wiki-blockedPairs)
+* [thresholdBlocks](#wiki-thresholdBlocks)
+* [matchBlocks](#wiki-matchBlocks)
+
+### StaticDedupe
+* [Loading settings](#wiki-init-dedupe-static)
+* [threshold](#wiki-threshold-dedupe-recordlink)
+* [match](#wiki-match-dedupe-recordlink) 
+* [blockedPairs(#wiki-blockedPairs)
+* [thresholdBlocks](#wiki-thresholdBlocks)
+* [matchBlocks](#wiki-matchBlocks)
+
 
 ### Convenience
-* [dataSample](#wiki-dataSample)
-* [blockData](#wiki-blockData)
+* [consoleLabel](#wiki-consoleLabel)
+* [trainingDataLink](#wiki-trainingDataLink)
+* [trainingDataDedupe](#wiki-trainingDedupe)
+
 
 # Dedupe
 
