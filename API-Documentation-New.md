@@ -260,7 +260,7 @@ deduper = Dedupe.(field_definition, data_sample)
 `data_sample` should be a sequence of tuples, where each tuple contains a pair of records, and each record
 is a dictionary-like object that contains the field names you declared in field_definitions as keys.
 
-## <a id='sample-uncertainPair'></a>uncertainPair()
+## <a id='uncertainPair'></a>uncertainPair()
 Returns a list of pairs of records from the sample of record pairs tuples that Dedupe is most curious to have labeled. 
 
 ### Example usage
@@ -270,6 +270,20 @@ Returns a list of pairs of records from the sample of record pairs tuples that D
 [({'name' : 'Georgie Porgie'}, {'name' : 'Georgette Porgette'})]
 ```
 
+This method is mainly useful for building a user interface for training a matching model.
+
+## <a id='markPairs'></a>markPairs(labeled_examples)
+Add users labeled pairs of records to training data and update the matching model
+
+`labeled_examples` must be a dictionary with two keys, `match` and `distinct` the values are lists that can contain pairs of records.
+
+### Example usage
+```python
+labeled_example = {'match'    : [], 
+                   'distinct' : [({'name' : 'Georgie Porgie'}, {'name' : 'Georgette Porgette'})]
+                   }
+deduper.markPairs(labeled_examples)
+```
 
 
 
