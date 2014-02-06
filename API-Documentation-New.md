@@ -8,9 +8,9 @@
 * [**train**](#wiki-train)
 * [**threshold**](#wiki-threshold-dedupe)
 * [**match**](#wiki-match-dedupe) 
+* [**writeTraining**](#wiki-writeTraining)
 * [**readTraining**](#wiki-readTraining)
 * [**writeSettings**](#wiki-writeSettings)
-* [**writeTraining**](#wiki-writeTraining)
 * [blocker](#wiki-blocker)
 * [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
@@ -341,6 +341,92 @@ that we'll have to expensively, compare as well.
 ```python
 deduper.train()
 ```
+## <a id='threshold-dedupe'></a>threshold(data, recall_weight=1.5)
+Returns the threshold that maximizes the expected F score,
+a weighted average of precision and recall for a sample of
+data.
+
+### Arguments
+`data` is a dictionary of records, where the keys are record_ids
+and the values are dictionaries with the keys being
+field names
+
+`recall_weight` sets the tradeoff between precision and
+recall. I.e. if you care twice as much about
+recall as you do precision, set recall_weight
+to 2.
+
+### Example usage
+```python
+> threshold = deduper.threshold(data, recall_weight=2)
+> print threshold
+0.21
+```
+
+## <a id='match-dedupe'></a>match(data, threshold = 0.5)
+Identifies records that all refer to the same entity, returns tuples
+of record ids, where the record_ids within each tuple should refer
+to the same entity
+
+This method should only used for small to moderately sized datasets
+for larger data, use matchBlocks
+
+### Arguments:
+`data` is a dictionary of records, where the keys are record_ids
+and the values are dictionaries with the keys being
+field names
+
+`threshold` is a number between 0 and 1 (default is .5). We will consider
+records as potential duplicates if the predicted probability
+of being a duplicate is above the threshold.
+
+Lowering the number will increase recall, raising it
+will increase precision
+
+### Example usage
+```python
+> duplicates = deduper.match(data, threshold=0.5)
+> print duplicates
+[(3,6,7), (2,10), ..., (11,14)]
+```
+
+## <a id='writeTraining'></a>writeTraining(file_name)
+Write to a json file that contains labeled examples.
+
+### Keyword arguments
+`file_name`
+Path to a json file.
+
+### Example usage
+```python
+deduper.writeTraining('./my_training.json')
+```
+
+## <a id='readTraining'></a>readTraining(training_source)
+Read training from previously saved training data file
+
+### Arguments:
+`training_source` is the path of the training data file
+
+### Example usage
+```python
+deduper.readTraining('./my_training.json')
+```
+## <a id='writeSettings'></a>writeSettings(file_name)
+Write a settings file that contains the 
+data model and predicates
+
+### Keyword arguments
+`file_name`
+Path to file.
+
+### Example usage
+```python
+deduper.writeSettings('my_learned_settings')
+```
+
+
+
 
 ## <a id='thresholdBlocks'></a>thresholdBlocks(blocks, recall_weight=1.5)
 Returns the threshold that maximizes the expected F score,
@@ -401,33 +487,6 @@ greater than the threshold.
 
 Lowering the number will increase recall, raising it
 will increase precision.
-
-## <a id='writeSettings'></a>writeSettings(file_name)
-Write a settings file that contains the 
-data model and predicates
-
-### Example usage
-```python
-deduper.writeSettings('my_learned_settings')
-```
-
-### Keyword arguments
-
-`file_name`
-Path to file.
-
-## <a id='writeTraining'></a>writeTraining(file_name)
-Write to a json file that contains labeled examples.
-
-### Example usage
-```python
-deduper.writeTraining('my_training')
-```
-
-### Keyword arguments
-
-`file_name`
-Path to a json file.
 
 # Convenience
 
