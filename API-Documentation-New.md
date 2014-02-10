@@ -11,7 +11,7 @@
 * [**writeTraining**](#wiki-writeTraining)
 * [**readTraining**](#wiki-readTraining)
 * [**writeSettings**](#wiki-writeSettings)
-* [blocker](#wiki-blocker-dedupe)
+* [blocker](#wiki-blocker)
 * [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
