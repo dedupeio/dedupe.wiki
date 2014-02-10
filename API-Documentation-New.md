@@ -421,6 +421,20 @@ Path to file.
 deduper.writeSettings('my_learned_settings')
 ```
 
+## <a id='blocker'></a>blocker(data)
+Generate the predicates for records. Yields tuples of (predicate, record_id).
+
+### Arguments
+`data`
+A dictionary-like object indexed by record ID where the values are dictionaries representing records.
+
+### Example usage
+```python
+> blocked_ids = deduper.blocker(data)
+> print list(blocked_ids)
+[('foo:1', 1), ..., ('bar:1', 100)]
+```
+
 ## <a id='thresholdBlocks'></a>thresholdBlocks(blocks, recall_weight=1.5)
 Returns the threshold that maximizes the expected F score,
 a weighted average of precision and recall for a sample of
@@ -443,20 +457,6 @@ Sets the tradeoff between precision and
 recall. I.e. if you care twice as much about
 recall as you do precision, set recall_weight
 to 2.
-
-## <a id='blocker'></a>blocker(data)
-Generate the predicates for records. Yields tuples of (predicate, record_id).
-
-### Arguments
-`data`
-A dictionary-like object indexed by record ID where the values are dictionaries representing records.
-
-### Example usage
-```python
-> blocked_ids = deduper.blocker(data)
-> print list(blocked_ids)
-[('foo:1', 1), ..., ('bar:1', 100)]
-```
 
 ## <a id='matchBlocks'></a>matchBlocks(blocks, threshold=.5)
 Partitions blocked data and returns a list of clusters, where
