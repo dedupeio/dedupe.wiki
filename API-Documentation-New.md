@@ -448,26 +448,27 @@ recall. I.e. if you care twice as much about
 recall as you do precision, set recall_weight
 to 2.
 
-## <a id='wiki-blocker'></a>blocker(data)
-Generate the predicates for records. 
+## <a id='blocker'></a>blocker(data)
+Generate the predicates for records. Yields tuples of (predicate, record_id).
 
-
-Returns a function that takes in a record dictionary and
-returns a list of blocking keys for the record. We will
-learn the best blocking predicates if we don't have them already.
+### Arguments
+`data`
+A dictionary-like object indexed by record ID where the values are dictionaries representing records.
 
 ### Example usage
 ```python
-blocker = deduper.blockingFunction()
+> blocked_ids = deduper.blocker(data)
+> print list(blocked_ids)
+[('foo:1', 1), ..., ('bar:1', 100)]
 ```
 
-## <a id='duplicateClusters'></a>duplicateClusters(blocks, threshold=.5)
+## <a id='matchBlocks'></a>matchBlocks(blocks, threshold=.5)
 Partitions blocked data and returns a list of clusters, where
 each cluster is a tuple of record ids
 
 ### Example usage
 ```python
-clustered_dupes = deduper.duplicateClusters(blocked_data, threshold)
+clustered_dupes = deduper.matchBlocks(blocked_data, threshold)
 ```
 
 ### Keyword arguments
