@@ -77,6 +77,8 @@ deduper = dedupe.Dedupe(fields, data_sample)
 
 `data_sample` is an optional argument that [we'll discuss fully below](#wiki-sample-dedupe)
 
+`num_processes` should be the number of processes to use for parallel processing, defaults to 1
+
 ### Field Definitions
 A field definition is a dictionary where the keys are the fields
 that will be used for training a model and the values are the
@@ -482,6 +484,24 @@ greater than the threshold.
 
 Lowering the number will increase recall, raising it
 will increase precision.
+
+# StaticDedupe
+
+## <a id='init-dedupe-active'></a>Loading Settings, \__init\__(settings_file, num_processes)
+Initialize a Dedupe object with saved settings
+
+### Arguments
+`settings_file` should be the path to settings file produced from the [`writeSettings`](#wiki-writeSettings)
+method of a previous, active Dedupe object.
+
+`num_processes` should be the number of processes to use for parallel processing, defaults to 1
+
+## [threshold, same as Dedupe](#wiki-threshold-dedupe)
+## [match, same as Dedupe](#wiki-match-dedupe)
+## [blocker, same as Dedupe](#wiki-blocker)
+## [thresholdBlocks, same as Dedupe](#wiki-thresholdBlocks)
+## [matchBlocks, same as Dedupe](#wiki-matchBlocks)
+
 
 # Convenience
 
