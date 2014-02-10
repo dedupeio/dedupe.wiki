@@ -12,7 +12,6 @@
 * [**readTraining**](#wiki-readTraining)
 * [**writeSettings**](#wiki-writeSettings)
 * [blocker](#wiki-blocker)
-* [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
@@ -22,7 +21,6 @@
 * [threshold](#wiki-threshold-dedupe)
 * [match](#wiki-match-dedupe)
 * [blocker](#wiki-blocker)
-* [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
@@ -38,7 +36,6 @@
 * [writeSettings](#wiki-writeSettings)
 * [writeTraining](#wiki-writeTraining)
 * [blocker](#wiki-blocker)
-* [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
@@ -47,7 +44,6 @@
 * [threshold](#wiki-threshold-dedupe-recordlink)
 * [match](#wiki-match-dedupe-recordlink) 
 * [blocker](#wiki-blocker)
-* [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
