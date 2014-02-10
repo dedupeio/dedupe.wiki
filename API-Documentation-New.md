@@ -487,7 +487,7 @@ will increase precision.
 
 # StaticDedupe
 
-## <a id='init-dedupe-active'></a>Loading Settings, \__init\__(settings_file, num_processes)
+## <a id='init-dedupe-static'></a>Loading Settings, \__init\__(settings_file, num_processes)
 Initialize a Dedupe object with saved settings
 
 ### Arguments
@@ -495,6 +495,12 @@ Initialize a Dedupe object with saved settings
 method of a previous, active Dedupe object.
 
 `num_processes` should be the number of processes to use for parallel processing, defaults to 1
+
+### Example usage
+```python
+deduper = StaticDedupe('my_settings_file')
+```
+
 
 ## [threshold, same as Dedupe](#wiki-threshold-dedupe)
 ## [match, same as Dedupe](#wiki-match-dedupe)
