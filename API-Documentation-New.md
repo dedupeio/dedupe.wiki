@@ -11,7 +11,7 @@
 * [**writeTraining**](#wiki-writeTraining)
 * [**readTraining**](#wiki-readTraining)
 * [**writeSettings**](#wiki-writeSettings)
-* [blocker](#wiki-blocker)
+* [blocker](#wiki-blocker-dedupe)
 * [blockedPairs](#wiki-blockedPairs)
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
@@ -425,9 +425,6 @@ Path to file.
 deduper.writeSettings('my_learned_settings')
 ```
 
-
-
-
 ## <a id='thresholdBlocks'></a>thresholdBlocks(blocks, recall_weight=1.5)
 Returns the threshold that maximizes the expected F score,
 a weighted average of precision and recall for a sample of
@@ -435,7 +432,7 @@ blocked data.
 
 ### Example usage
 ```python
-threshold = deduper.goodThreshold(blocked_data, recall_weight=2)
+threshold = deduper.thresholdBlocks(blocked_data, recall_weight=2)
 ```
 
 ### Keyword arguments
@@ -451,9 +448,10 @@ recall. I.e. if you care twice as much about
 recall as you do precision, set recall_weight
 to 2.
 
+## <a id='wiki-blocker'></a>blocker(data)
+Generate the predicates for records. 
 
 
-## <a id='blocker-dedupe'></a>blocker(ppc=1, uncovered_dupes=1)
 Returns a function that takes in a record dictionary and
 returns a list of blocking keys for the record. We will
 learn the best blocking predicates if we don't have them already.
