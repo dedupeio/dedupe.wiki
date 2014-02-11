@@ -17,7 +17,7 @@
 
 
 ### StaticDedupe
-* [Loading settings](#wiki-init-dedupe-static)
+* [**Loading settings**](#wiki-init-dedupe-static)
 * [threshold](#wiki-threshold-dedupe)
 * [match](#wiki-match-dedupe)
 * [blocker](#wiki-blocker)
