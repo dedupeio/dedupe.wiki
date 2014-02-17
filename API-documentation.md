@@ -1,4 +1,4 @@
-<h3>[Dedupe](#Dedupe)</h3>
+[Dedupe](#Dedupe)
 * [Defining a model](#wiki-init)
 * [train](#wiki-train)
 * [blockingFunction](#wiki-blockingFunction)
