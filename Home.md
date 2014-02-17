@@ -32,3 +32,4 @@ We get into more details on all of this below:
 * [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Making-smart-comparisons)
 * [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
 * [Choosing a good threshold](https://github.com/open-city/dedupe/wiki/Choosing-a-good-threshold)
+* [Special cases](https://github.com/open-city/dedupe/wiki/Special-cases)
