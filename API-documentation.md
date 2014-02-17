@@ -1,4 +1,4 @@
-### [Dedupe](#Dedupe)
+### [Dedupe](#wiki-Dedupe)
 * [Defining a model](#wiki-init)
 * [train](#wiki-train)
 * [blockingFunction](#wiki-blockingFunction)
