@@ -1,6 +1,4 @@
-### 
-
-### Dedupe
+### [Dedupe](#dedupe-1)
 * [**Defining a model**](#wiki-init-dedupe-active)
 * [**sample**](#wiki-sample-dedupe)
 * [uncertainPair](#wiki-uncertainPair)
@@ -16,7 +14,7 @@
 * [matchBlocks](#wiki-matchBlocks)
 
 
-### StaticDedupe
+### [StaticDedupe](#staticdedupe-1)
 * [**Loading settings**](#wiki-init-dedupe-static)
 * [threshold](#wiki-threshold-dedupe)
 * [match](#wiki-match-dedupe)
@@ -24,7 +22,7 @@
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
-### RecordLink
+### [RecordLink](#recordlink-1)
 * [Defining a model](#wiki-init-recordlink-active)
 * [sample](#wiki-sample-recordlink)
 * [uncertainPair](#wiki-uncertainPair)
@@ -39,7 +37,7 @@
 * [thresholdBlocks](#wiki-thresholdBlocks)
 * [matchBlocks](#wiki-matchBlocks)
 
-### StaticRecordLink
+### [StaticRecordLink](#staticrecordlink-1)
 * [Loading settings](#wiki-init-dedupe-static)
 * [threshold](#wiki-threshold-dedupe-recordlink)
 * [match](#wiki-match-dedupe-recordlink) 
@@ -48,13 +46,18 @@
 * [matchBlocks](#wiki-matchBlocks)
 
 
-### Convenience
+### [Convenience](#convenience-1)
 * [consoleLabel](#wiki-consoleLabel)
 * [trainingDataLink](#wiki-trainingDataLink)
 * [trainingDataDedupe](#wiki-trainingDedupe)
 
 
 # Dedupe
+Class for active learning deduplication. Use deduplication when you
+have data that can contain multiple records that can all refer to the
+same entity. Active learning lets a user train dedupe on how to classify
+records as distinct or duplicates and efficiently learn how to match records.
+
 
 ## <a id='init-dedupe-active'></a>Defining a model, \__init\__(field_definition, data_sample=None)
 Initialize a Dedupe object with a field definition
@@ -486,6 +489,10 @@ Lowering the number will increase recall, raising it
 will increase precision.
 
 # StaticDedupe
+Class for deduplication using saved settings. Use deduplication when you
+have data that can contain multiple records that can all refer to the
+same entity. If you have already trained dedupe, you can load the saved
+settings with StaticDedupe.
 
 ## <a id='init-dedupe-static'></a>Loading Settings, \__init\__(settings_file, num_processes)
 Initialize a Dedupe object with saved settings
@@ -526,3 +533,98 @@ A dictionary-like object indexed by record ID where the values are dictionaries 
 
 `blocker`
 A [blockingFunction](#wiki-blockingFunction) object.
+
+# RecordLink
+Class for active learning record linkage.
+
+Use RecordLinkMatching when you have two datasets that you want to
+merge. Each dataset, individually, should contain no duplicates. A
+record from the first dataset can match one and only one record from
+the second dataset and vice versa. A record from the first dataset
+need not match any record from the second dataset and vice versa.
+    
+## [Defining a model, same as Dedupe](#wiki-init-dedupe-active)
+We assume that the fields you want to compare across datasets have the
+same field name.
+
+## <a id='sample-recordlink'></a>sample(data_1, data_2, sample_size)
+Draws a random sample of combinations of records from the first and
+second datasets, and initializes active learning with this sample
+        
+### Arguments:
+        
+`data_1` is a dictionary of records from first dataset, where the keys
+are record_ids and the values are dictionaries with the keys being
+field names.
+
+`data_2` is dictionary of records from second dataset, same form as
+data_1
+        
+`sample_size` is the size of the sample to draw
+
+### Example Usage
+
+```python
+linker.sample(data_1, data_2, 150000)
+```
+
+## [uncertainPair, same as Dedupe](#wiki-uncertainPair)
+## [markPairs, same as Dedupe](#wiki-markPairs)
+## [train, same as Dedupe](#wiki-train)
+## <a id='threshold-recordlink'></a>threshold(data_1, data_2, recall_weight)
+
+Returns the threshold that maximizes the expected F score, a weighted
+average of precision and recall for a sample of data.
+
+### Arguments:
+
+`data_1` is a dictionary of records from first dataset, where the keys
+are record_ids and the values are dictionaries with the keys being
+field names
+
+`data_2` is a dictionary of records from second dataset, same form as
+data_1
+
+`recall_weight` sets the tradeoff between precision and
+recall. I.e. if you care twice as much about recall as you do
+precision, set recall_weight to 2.
+
+### Example usage
+```python
+> threshold = deduper.threshold(data_1, data_2, recall_weight=2)
+> print threshold
+0.21
+```
+
+
+## <a id='match-recordlink'></a> match(data_1, data_2, threshold) 
+
+Identifies pairs of records that refer to the same entity, returns
+tuples of record ids, where both record_ids within a tuple should
+refer to the same entity
+        
+This method should only used for small to moderately sized datasets
+for larger data, use matchBlocks
+        
+### Arguments:
+
+`data_1` is a dictionary of records from first dataset, where the keys
+are record_ids and the values are dictionaries with the keys being
+field names
+
+`data_2` is a dictionary of records from second dataset, same form as
+data_1
+                                          
+`threshold` is a number between 0 and 1 (default is .5). We will consider
+records as potential duplicates if the predicted 
+probability of being a duplicate is above the threshold.
+
+Lowering the number will increase recall, raising it will increase
+precision
+
+## [readTraining, same as Dedupe](#wiki-readTraining)
+## [writeSettings, same as Dedupe](#wiki-writeSettings)
+## [writeTraining, same as Dedupe](#wiki-writeTraining)
+* [blocker](#wiki-blocker-recordlink)
+## [thresholdBlocks, same as Dedupe](#wiki-thresholdBlocks)
+## [matchBlocks, same as Dedupe](#wiki-matchBlocks)
