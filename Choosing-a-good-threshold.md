@@ -9,3 +9,4 @@ The labeled examples that we make with Dedupe are not at all representative, and
 The approach we take is to take a random sample of blocked data, and then calculate the pairwise probability that records will be duplicates within each block. From these probabilities we can calculated the expected number of duplicates and distinct pairs, so we can calculate the expected precision and recall. 
 
 __Back:__ [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
+__Next:__ [Special cases](https://github.com/open-city/dedupe/wiki/Special-cases)
