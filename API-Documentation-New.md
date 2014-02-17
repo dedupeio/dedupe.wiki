@@ -58,6 +58,32 @@ have data that can contain multiple records that can all refer to the
 same entity. Active learning lets a user train dedupe on how to classify
 records as distinct or duplicates and efficiently learn how to match records.
 
+For larger datasets, you will need to use the `thresholdBlocks` and
+`matchBlocks`. This methods require you to create blocks of
+records. For Dedupe, each blocks should be a dictionary
+of records. Each block consists of all the records that share a
+particular predicate, as output by the blocker method of Dedupe.
+
+Within a block, the dictionary should consist of records from
+the data, with the keys being record ids and the values being
+the record. 
+
+## Example
+```python
+> data = {'A1' : {'name' : 'howard'},
+          'B1' : {'name' : 'howie'}}
+...
+> blocks = defaultdict(dict)
+>
+> for block_key, record_id in linker.blocker(data_d.items()) :
+>   blocks[block_key].update({record_id : data_d[record_id]})
+>
+> blocked_data = blocks.values()
+> print blocked_data
+[{'A1' : {'name' : 'howard'},
+  'B1' : {'name' : 'howie'}}]
+```
+
 
 ## <a id='init-dedupe-active'></a>Defining a model, \__init\__(field_definition, data_sample=None)
 Initialize a Dedupe object with a field definition
@@ -516,24 +542,6 @@ deduper = StaticDedupe('my_settings_file')
 ## [matchBlocks, same as Dedupe](#wiki-matchBlocks)
 
 
-# Convenience
-
-## <a id='blockData'></a>blockData(data_d, blocker)
-Takes in a data dictionary and a blockingFunction and returns blocks of data to be compared.
-
-### Example usage
-```python
-blocked_data = dedupe.blockData(data_d, blocker)
-```
-
-### Keyword arguments
-
-`data_d`
-A dictionary-like object indexed by record ID where the values are dictionaries representing records.
-
-`blocker`
-A [blockingFunction](#wiki-blockingFunction) object.
-
 # RecordLink
 Class for active learning record linkage.
 
@@ -542,6 +550,36 @@ merge. Each dataset, individually, should contain no duplicates. A
 record from the first dataset can match one and only one record from
 the second dataset and vice versa. A record from the first dataset
 need not match any record from the second dataset and vice versa.
+
+For larger datasets, you will need to use the `thresholdBlocks` and
+`matchBlocks`. This methods require you to create blocks of
+records. For RecordLink, each blocks should be a pairs of dictionaries
+of records. Each block consists of all the records that share a
+particular predicate, as output by the blocker method of RecordLink.
+
+Within a block, the first dictionary should consist of records from
+the first dataset, with the keys being record ids and the values being
+the record. The second dictionary should consist of records from the
+dataset.
+
+## Example
+```python
+> data_1 = {'A1' : {'name' : 'howard'}}
+> data_2 = {'B1' : {'name' : 'howie'}}
+...
+> blocks = defaultdict(lambda : ({}, {}))
+>
+> for block_key, record_id in linker.blocker(data_1.items()) :
+>   blocks[block_key][0].update({record_id : data_1[record_id]})
+> for block_key, record_id in linker.blocker(data_2.items()) :
+>   if block_key in blocks :
+>     blocks[block_key][1].update({record_id : data_2[record_id]})
+>
+> blocked_data = blocks.values()
+> print blocked_data
+[({'A1' : {'name' : 'howard'}}, {'B1' : {'name' : 'howie'}})]
+```
+
     
 ## [Defining a model, same as Dedupe](#wiki-init-dedupe-active)
 We assume that the fields you want to compare across datasets have the
@@ -625,6 +663,83 @@ precision
 ## [readTraining, same as Dedupe](#wiki-readTraining)
 ## [writeSettings, same as Dedupe](#wiki-writeSettings)
 ## [writeTraining, same as Dedupe](#wiki-writeTraining)
-* [blocker](#wiki-blocker-recordlink)
+## [blocker, same as Dedupe](#wiki-blocker)
 ## [thresholdBlocks, same as Dedupe](#wiki-thresholdBlocks)
 ## [matchBlocks, same as Dedupe](#wiki-matchBlocks)
+
+# StaticRecordLink
+
+Class for record linkage using saved settings.  If you have already
+trained a record linkage instance, you can load the saved settings
+with StaticDedupe.
+
+## [Loading settings, same as Dedupe](#wiki-init-dedupe-static)
+## [threshold, same as RecordLink](#wiki-threshold-recordlink)
+## [match, same as RecordLink](#wiki-match-recordlink)
+## [blocker, same as Dedupe](#wiki-blocker)
+## [thresholdBlocks, same as Dedupe](#wiki-thresholdBlocks)
+## [matchBlocks, same as Dedupe](#wiki-matchBlocks)
+
+
+# Convenience
+
+## <a id='consoleLabel'></a>consoleLable(matcher)
+Train a matcher instance (Dedupe or RecordLink) from the command line.
+
+## Example
+```python
+> dedupe = Dedupe(fields, data_sample)
+> dedupe.consoleLabel(dedupe)
+```
+
+## <a id = 'trainingDataLink'></a>trainingDataLink(data_1, data_2, common_key, training_size)
+
+Construct training data for consumption by the RecordLink 
+`markPairs` method from already linked datasets.
+    
+## Arguments : 
+
+`data_1` is a dictionary of records from first dataset, where the keys
+are record_ids and the values are dictionaries with the keys being
+field names
+
+`data_2` is a dictionary of records from second dataset, same form as
+data_1
+
+`common_key` is the name of the record field that uniquely identifies 
+a match
+    
+`training_size` the rough limit of the number of training examples, 
+defaults to 50000
+    
+### Warning:
+    
+Every match must be identified by the sharing of a common key. 
+This function assumes that if two records do not share a common key 
+then they are distinct records.
+
+
+
+
+* [trainingDataDedupe](#wiki-trainingDedupe)
+## <a id = 'trainingDedupe'></a>trainingDedupe(data, common_key, training_size)
+
+Construct training data for consumption by the Dedupe 
+`markPairs` method from an already deduplicated dataset.
+    
+## Arguments : 
+`data` is a dictionary of records, where the keys are record_ids and 
+the values are dictionaries with the keys being 
+field names
+
+`common_key` is the name of the record field that uniquely identifies 
+a match
+    
+`training_size` is the rough limit of the number of training examples, 
+defaults to 50000
+    
+### Warning:
+    
+Every match must be identified by the sharing of a common key. 
+his function assumes that if two records do not share a common key 
+then they are distinct records. 
