@@ -721,8 +721,7 @@ then they are distinct records.
 
 
 
-* [trainingDataDedupe](#wiki-trainingDedupe)
-## <a id = 'trainingDedupe'></a>trainingDedupe(data, common_key, training_size)
+## <a id = 'trainingDataDedupe'></a>trainingDataDedupe(data, common_key, training_size)
 
 Construct training data for consumption by the Dedupe 
 `markPairs` method from an already deduplicated dataset.
