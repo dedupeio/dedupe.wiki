@@ -1,7 +1,7 @@
 ### [Dedupe](#dedupe-1)
 * [**Defining a model**](#wiki-init-dedupe-active)
 * [**sample**](#wiki-sample-dedupe)
-* [uncertainPair](#wiki-uncertainPair)
+* [getUncertainPairs](#wiki-getUncertainPairs)
 * [markPairs](#wiki-markPairs)
 * [**train**](#wiki-train)
 * [**threshold**](#wiki-threshold-dedupe)
@@ -25,7 +25,7 @@
 ### [RecordLink](#recordlink-1)
 * [Defining a model](#wiki-init-recordlink-active)
 * [sample](#wiki-sample-recordlink)
-* [uncertainPair](#wiki-uncertainPair)
+* [getUncertainPairs](#wiki-getUncertainPairs)
 * [markPairs](#wiki-markPairs)
 * [train](#wiki-train)
 * [threshold](#wiki-threshold-recordlink)
@@ -311,12 +311,12 @@ For example, a data_sample with only one pair of records,
 
 
 
-## <a id='uncertainPair'></a>uncertainPair()
+## <a id='getUncertainPairs'></a>getUncertainPairs()
 Returns a list of pairs of records from the sample of record pairs tuples that Dedupe is most curious to have labeled. 
 
 ### Example usage
 ```python
-> pair = deduper.uncertainPair()
+> pair = deduper.getUncertainPairs()
 > print pair
 [({'name' : 'Georgie Porgie'}, {'name' : 'Georgette Porgette'})]
 ```
@@ -606,7 +606,7 @@ data_1
 linker.sample(data_1, data_2, 150000)
 ```
 
-## [uncertainPair, same as Dedupe](#wiki-uncertainPair)
+## [getUncertainPairs, same as Dedupe](#wiki-getUncertainPairs)
 ## [markPairs, same as Dedupe](#wiki-markPairs)
 ## [train, same as Dedupe](#wiki-train)
 ## <a id='threshold-recordlink'></a>threshold(data_1, data_2, recall_weight)
