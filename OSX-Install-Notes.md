@@ -35,8 +35,5 @@ According to their documentation, NumPy does not actually require Linear Algebra
 
 ``` bash 
 $ export BLAS=None
-$ export LAPACK=None
-$ export ATLAS=None
-$ cd /path/to/numpy/source
-$ python setup.py build
-$ python setup.py install
+$ pip install numpy
+```
