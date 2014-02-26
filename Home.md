@@ -1,4 +1,4 @@
-* [API Documentation](https://github.com/open-city/dedupe/wiki/API-documentation)
+* [API Documentation](https://github.com/datamade/dedupe/wiki/API-documentation)
 
 # Introduction to dedupe
 ## Problems with real-world data
@@ -28,8 +28,11 @@ If all of the above steps are not perfect, and they won't be, we'll end up sayin
 We get into more details on all of this below:
 
 ## Table of Contents
-* [Matching records](https://github.com/open-city/dedupe/wiki/Matching-records)
-* [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Making-smart-comparisons)
-* [Grouping duplicates](https://github.com/open-city/dedupe/wiki/Grouping-duplicates)
-* [Choosing a good threshold](https://github.com/open-city/dedupe/wiki/Choosing-a-good-threshold)
-* [Special cases](https://github.com/open-city/dedupe/wiki/Special-cases)
+* [Matching records](https://github.com/datamade/dedupe/wiki/Matching-records)
+* [Making smart comparisons](https://github.com/datamade/dedupe/wiki/Making-smart-comparisons)
+* [Grouping duplicates](https://github.com/datamade/dedupe/wiki/Grouping-duplicates)
+* [Choosing a good threshold](https://github.com/datamade/dedupe/wiki/Choosing-a-good-threshold)
+* [Special cases](https://github.com/datamade/dedupe/wiki/Special-cases)
+
+## Technical Considerations
+* [OS X Install Notes](https://github.com/datamade/dedupe/wiki/OSX-Install-Notes)
