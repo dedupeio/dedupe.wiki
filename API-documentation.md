@@ -176,6 +176,8 @@ An interaction type field can have as it's key any name you choose, a 'type' dec
 
 The 'Interaction Fields' must be a sequence of names of other fields you have defined in your field definition. 
 
+[Interactions](http://en.wikipedia.org/wiki/Interaction_%28statistics%29) are good when the effect of two predictors is not simply additive. 
+
 ```python
 {'Name'    : {'type', 'String'}, 
  'Zip'     : {'type': 'Custom', 
