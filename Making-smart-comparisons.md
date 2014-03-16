@@ -33,17 +33,29 @@ Duplicate records almost always share some *thing* in common. If we define group
 This task is called blocking, and we approach it in two ways: predicate blocks and canopies.
 
 ### Predicate blocks
-A predicate block is a block of records that all share some features produced by a relatively simple functions called a predicates.
+A predicate block is a bundle of records that all share a feature - a feature produced by a simple function called a predicate.
 
-Predicates are functions that take in a record field and output a set of features of that field. These features could be something like "the first 3 characters of the field" or "every word in the field".
+Predicate functions take in a record field, and output a set of features for that field. These features could be "the first 3 characters of the field," "every word in the field," and so on. Records that share the same feature become part of a block. 
 
-So if we used our "first 3 character" predicated on the address field above we would have two blocks
+Let's take an example. Let's use use a "first 3 character" predicate on the **address field** below..
+
+    first name | last name | address                  | phone        | record_id|
+    -----------------------------------------------------------------------------
+    bob        | roberts   | 1600 pennsylvania ave.   | 555-0123     | 1        |
+    Robert     | Roberts   | 1600 Pensylvannia Avenue |              | 2        |
+    steve      | Jones     | 123 Cowabunga Lane       | 555-0000     | 3        |
+    Stephen    | Janes     | 123 Cawabunga Ln         | 444-555-0000 | 4        |
+
+
+That leaves us with two blocks - The '160' block, which contains records 1 and 2, and the '123' block, which contains records 3 and 4. 
 
     {'160' : (1,2) # tuple of record_ids
      '123' : (3,4)
      } 
 
-Others simple predicates we use include:
+Again, we're applying the "first three words" predicate function to the address field in our data, the function outputs the following features - 160, 160, 123, 123 - and then we group together the records that have identical features into "blocks". 
+
+Others simple predicates Dedupe uses include:
 * whole field
 * token field
 * common integer
