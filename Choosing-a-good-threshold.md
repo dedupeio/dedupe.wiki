@@ -1,4 +1,6 @@
-Dedupe can predict the probability that a pair of records are duplicates. So, when should we decide that a pair of records are duplicates. To answer this question we need to know something about Precision and Recall. Why don't you check out the [Wikipedia page](http://en.wikipedia.org/wiki/Precision_and_recall) and come back
+Dedupe can predict the *probability* that a pair of records are duplicates. So, how should we decide that a pair of records really are duplicates? 
+
+To answer this question we need to know something about Precision and Recall. Why don't you check out the [Wikipedia page](http://en.wikipedia.org/wiki/Precision_and_recall) and come back here.
 
 There's always a trade-off between precision and recall. That's okay. As long as know how we value precision relative to recall [we can define an F-score](http://en.wikipedia.org/wiki/F1_score) that will let us find a threshold for deciding when records are duplicates that is optimal for our priorities.
 
