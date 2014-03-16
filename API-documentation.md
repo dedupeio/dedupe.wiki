@@ -179,10 +179,10 @@ The 'Interaction Fields' must be a sequence of names of other fields you have de
 [Interactions](http://en.wikipedia.org/wiki/Interaction_%28statistics%29) are good when the effect of two predictors is not simply additive. 
 
 ```python
-{'Name'    : {'type': 'String'}, 
- 'Zip'     : {'type': 'Custom', 
-              'comparator' : sameOrNotComparator},
- 'Name-Zip : {'type': 'Interaction', 
+{'Name'     : {'type': 'String'}, 
+ 'Zip'      : {'type': 'Custom', 
+               'comparator' : sameOrNotComparator},
+ 'Name-Zip' : {'type': 'Interaction', 
               'Interaction Fields' : ['Name', 'Zip]}} 
 ```
 
