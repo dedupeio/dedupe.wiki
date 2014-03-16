@@ -268,7 +268,7 @@ fields = {'name'         : {'type' : 'String'},
           }
 ```
 
-## <a id='sample-dedupe'></a>sample(data, sample_size=150000)
+## <a name='sample-dedupe'></a>sample(data, sample_size=150000)
 If you did not initialize the Dedupe object with a data_sample, you will need to call this method to
 take a random sample of your data to be used for training. 
 
@@ -313,7 +313,7 @@ For example, a data_sample with only one pair of records,
 
 
 
-## <a id='uncertainPairs'></a>uncertainPairs()
+## <a name='uncertainPairs'></a>uncertainPairs()
 Returns a list of pairs of records from the sample of record pairs tuples that Dedupe is most curious to have labeled. 
 
 ### Example usage
@@ -324,7 +324,7 @@ Returns a list of pairs of records from the sample of record pairs tuples that D
 ```
 This method is mainly useful for building a user interface for training a matching model.
 
-## <a id='markPairs'></a>markPairs(labeled_examples)
+## <a name='markPairs'></a>markPairs(labeled_examples)
 Add users labeled pairs of records to training data and update the matching model
 
 `labeled_examples` must be a dictionary with two keys, `match` and `distinct` the values are lists that can contain pairs of records.
@@ -339,7 +339,7 @@ deduper.markPairs(labeled_examples)
 
 This method is useful for building a user interface for training a matching model or for adding training data from an existing source.
 
-## <a id='train'></a>train(ppc=1, uncovered_dupes=1)
+## <a name='train'></a>train(ppc=1, uncovered_dupes=1)
 Learn final pairwise classifier and blocking rules. Requires that adequate training data has been already been provided.
 
 ### Keyword arguments
@@ -370,7 +370,7 @@ that we'll have to expensively, compare as well.
 ```python
 deduper.train()
 ```
-## <a id='threshold-dedupe'></a>threshold(data, recall_weight=1.5)
+## <a name='threshold-dedupe'></a>threshold(data, recall_weight=1.5)
 Returns the threshold that maximizes the expected F score,
 a weighted average of precision and recall for a sample of
 data.
@@ -392,7 +392,7 @@ to 2.
 0.21
 ```
 
-## <a id='match-dedupe'></a>match(data, threshold = 0.5)
+## <a name='match-dedupe'></a>match(data, threshold = 0.5)
 Identifies records that all refer to the same entity, returns tuples
 of record ids, where the record_ids within each tuple should refer
 to the same entity
@@ -419,7 +419,7 @@ will increase precision
 [(3,6,7), (2,10), ..., (11,14)]
 ```
 
-## <a id='writeTraining'></a>writeTraining(file_name)
+## <a name='writeTraining'></a>writeTraining(file_name)
 Write to a json file that contains labeled examples.
 
 ### Keyword arguments
@@ -431,7 +431,7 @@ Path to a json file.
 deduper.writeTraining('./my_training.json')
 ```
 
-## <a id='readTraining'></a>readTraining(training_source)
+## <a name='readTraining'></a>readTraining(training_source)
 Read training from previously saved training data file
 
 ### Arguments:
@@ -441,7 +441,7 @@ Read training from previously saved training data file
 ```python
 deduper.readTraining('./my_training.json')
 ```
-## <a id='writeSettings'></a>writeSettings(file_name)
+## <a name='writeSettings'></a>writeSettings(file_name)
 Write a settings file that contains the 
 data model and predicates
 
@@ -454,7 +454,7 @@ Path to file.
 deduper.writeSettings('my_learned_settings')
 ```
 
-## <a id='blocker'></a>blocker(data)
+## <a name='blocker'></a>blocker(data)
 Generate the predicates for records. Yields tuples of (predicate, record_id).
 
 ### Arguments
@@ -468,7 +468,7 @@ A dictionary-like object indexed by record ID where the values are dictionaries 
 [('foo:1', 1), ..., ('bar:1', 100)]
 ```
 
-## <a id='thresholdBlocks'></a>thresholdBlocks(blocks, recall_weight=1.5)
+## <a name='thresholdBlocks'></a>thresholdBlocks(blocks, recall_weight=1.5)
 Returns the threshold that maximizes the expected F score,
 a weighted average of precision and recall for a sample of
 blocked data. 
@@ -491,7 +491,7 @@ recall. I.e. if you care twice as much about
 recall as you do precision, set recall_weight
 to 2.
 
-## <a id='matchBlocks'></a>matchBlocks(blocks, threshold=.5)
+## <a name='matchBlocks'></a>matchBlocks(blocks, threshold=.5)
 Partitions blocked data and returns a list of clusters, where
 each cluster is a tuple of record ids
 
@@ -522,7 +522,7 @@ have data that can contain multiple records that can all refer to the
 same entity. If you have already trained dedupe, you can load the saved
 settings with StaticDedupe.
 
-## <a id='init-dedupe-static'></a>Loading Settings, \__init\__(settings_file, num_processes)
+## <a name='init-dedupe-static'></a>Loading Settings, \__init\__(settings_file, num_processes)
 Initialize a Dedupe object with saved settings
 
 ### Arguments
@@ -587,7 +587,7 @@ dataset.
 We assume that the fields you want to compare across datasets have the
 same field name.
 
-## <a id='sample-recordlink'></a>sample(data_1, data_2, sample_size)
+## <a name='sample-recordlink'></a>sample(data_1, data_2, sample_size)
 Draws a random sample of combinations of records from the first and
 second datasets, and initializes active learning with this sample
         
@@ -611,7 +611,7 @@ linker.sample(data_1, data_2, 150000)
 ## [uncertainPairs, same as Dedupe](#wiki-uncertainPairs)
 ## [markPairs, same as Dedupe](#wiki-markPairs)
 ## [train, same as Dedupe](#wiki-train)
-## <a id='threshold-recordlink'></a>threshold(data_1, data_2, recall_weight)
+## <a name='threshold-recordlink'></a>threshold(data_1, data_2, recall_weight)
 
 Returns the threshold that maximizes the expected F score, a weighted
 average of precision and recall for a sample of data.
@@ -637,7 +637,7 @@ precision, set recall_weight to 2.
 ```
 
 
-## <a id='match-recordlink'></a> match(data_1, data_2, threshold) 
+## <a name='match-recordlink'></a> match(data_1, data_2, threshold) 
 
 Identifies pairs of records that refer to the same entity, returns
 tuples of record ids, where both record_ids within a tuple should
@@ -685,7 +685,7 @@ with StaticDedupe.
 
 # Convenience
 
-## <a id='consoleLabel'></a>consoleLable(matcher)
+## <a name='consoleLabel'></a>consoleLable(matcher)
 Train a matcher instance (Dedupe or RecordLink) from the command line.
 
 ## Example
@@ -694,7 +694,7 @@ Train a matcher instance (Dedupe or RecordLink) from the command line.
 > dedupe.consoleLabel(dedupe)
 ```
 
-## <a id = 'trainingDataLink'></a>trainingDataLink(data_1, data_2, common_key, training_size)
+## <a name = 'trainingDataLink'></a>trainingDataLink(data_1, data_2, common_key, training_size)
 
 Construct training data for consumption by the RecordLink 
 `markPairs` method from already linked datasets.
@@ -723,7 +723,7 @@ then they are distinct records.
 
 
 
-## <a id = 'trainingDataDedupe'></a>trainingDataDedupe(data, common_key, training_size)
+## <a name = 'trainingDataDedupe'></a>trainingDataDedupe(data, common_key, training_size)
 
 Construct training data for consumption by the Dedupe 
 `markPairs` method from an already deduplicated dataset.
