@@ -179,7 +179,7 @@ The 'Interaction Fields' must be a sequence of names of other fields you have de
 [Interactions](http://en.wikipedia.org/wiki/Interaction_%28statistics%29) are good when the effect of two predictors is not simply additive. 
 
 ```python
-{'Name'    : {'type', 'String'}, 
+{'Name'    : {'type': 'String'}, 
  'Zip'     : {'type': 'Custom', 
               'comparator' : sameOrNotComparator},
  'Name-Zip : {'type': 'Interaction', 
@@ -210,7 +210,7 @@ Hindelbert Esq  lawyer
 You would create a definition like:
 
 ```python
-{'Business Type'    : {'type', 'Categorical',
+{'Business Type'    : {'type': 'Categorical',
                        'Categories' : ['taxi', 'lawyer']}}
 ```
 
@@ -229,7 +229,7 @@ John F. Adams  Lobbyist Registration
 You can take these sources into account by the following field definition. 
 
 ```python
-{'Source'    : {'type', 'Source',
+{'Source'    : {'type': 'Source',
                 'Categories' : ['Campaign Contributions', 'Lobbyist Registration']}}
 ```
 
