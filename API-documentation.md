@@ -85,7 +85,7 @@ the record.
 ```
 
 
-## <a id='init-dedupe-active'></a>Defining a model, \__init\__(field_definition, data_sample=None)
+## <a name='init-dedupe-active'></a>Defining a model, \__init\__(field_definition, data_sample=None)
 Initialize a Dedupe object with a field definition
 
 ```python
