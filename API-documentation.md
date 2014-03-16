@@ -183,7 +183,7 @@ The 'Interaction Fields' must be a sequence of names of other fields you have de
  'Zip'      : {'type': 'Custom', 
                'comparator' : sameOrNotComparator},
  'Name-Zip' : {'type': 'Interaction', 
-              'Interaction Fields' : ['Name', 'Zip]}} 
+               'Interaction Fields' : ['Name', 'Zip']}} 
 ```
 
 #### Categorical
