@@ -14,6 +14,6 @@ Well... this is a thorny problem, and we tried solving it a few different ways. 
 
 Unfortunately, a more principled answer does not exist because the estimated pairwise probabilities are not transitive.
 
-Clustering the groups depends on us setting a threshold for group membership--the distance of the points to the centroid. Depending on how we choose that threshold, we'll get very different groups, and [we will want to choose this threshold wisely](Precision-Recall).
+Clustering the groups depends on us setting a threshold for group membership--the distance of the points to the centroid. Depending on how we choose that threshold, we'll get very different groups, and we will want to choose this threshold wisely.
 
 __Back:__ [Making smart comparisons](https://github.com/open-city/dedupe/wiki/Making-smart-comparisons) | __Next:__ [Choosing a good threshold](https://github.com/open-city/dedupe/wiki/Choosing-a-good-threshold)
