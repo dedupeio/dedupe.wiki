@@ -1,1 +1,6 @@
-You may get better performance if you preprocess the data by having everything save the case, stripping white space, and quotes.
+We've Moved!
+------------
+
+The dedupe documentation is now on [Read the Docs](http://dedupe.readthedocs.org/en/latest/).
+
+Please find this page in its new home: http://dedupe.readthedocs.org/en/latest/Preprocessing.html

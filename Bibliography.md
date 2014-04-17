@@ -1,3 +1,6 @@
-* http://research.microsoft.com/apps/pubs/default.aspx?id=153478
-* http://cs.anu.edu.au/~Peter.Christen/data-matching-book-2012.html
-* http://www.umiacs.umd.edu/~getoor/Tutorials/ER_VLDB2012.pdf
+We've Moved!
+------------
+
+The dedupe documentation is now on [Read the Docs](http://dedupe.readthedocs.org/en/latest/).
+
+Please find this page in its new home: http://dedupe.readthedocs.org/en/latest/Bibliography.html

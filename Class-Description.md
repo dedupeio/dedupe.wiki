@@ -1,21 +1,6 @@
-Dedupe
+We've Moved!
+------------
 
-Dedupe.activelearn
+The dedupe documentation is now on [Read the Docs](http://dedupe.readthedocs.org/en/latest/).
 
-Dedupe.train
-
-Dedupe.loadSettings
-Dedupe.writeSettings
-
-Dedupe.blocking_map [dictionary where k is a block key, and elements are row_ids]
-
-Dedupe.score
-
-Dedupe.clusters
-
-
-
-
-
-
-
+Please find this page in its new home: http://dedupe.readthedocs.org/en/latest/Class-Description.html
