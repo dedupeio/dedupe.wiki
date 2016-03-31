@@ -1,3 +1,7 @@
+title: My amazing post
+redirect_to:
+  - http://dedupe.readthedocs.org/
+
 We've Moved!
 ------------
 
