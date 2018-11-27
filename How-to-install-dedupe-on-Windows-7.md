@@ -1,4 +1,4 @@
-Here are some steps I took to successfully installing dedupe windows 7:
+Here are some steps I took to successfully installing dedupe windows 7, without errors:
 
 i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If you don't update pip, you can use install commands with trusted flags: "pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org <Put your-package-name here, eg 'numpy'>".
 
@@ -13,15 +13,15 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 	3.b. Check if setuptools installed.
 
 
-4.a Install mingw32, download "mingw-get-setup.exe". https://osdn.net/projects/mingw/releases/
+4.) Install mingw32, download "mingw-get-setup.exe". https://osdn.net/projects/mingw/releases/
 
 
-5.a Add the 2 lines below to a new file called distutils.cfg to python<version>/Lib/distils python installation. This will prevent "vcvarsall.bat"  error or "Visual C++ requirement" error. (Assuming the "distutils.cfg" file did not exist)
+5.) Add the 2 lines below to a new file called distutils.cfg to python<version>/Lib/distils python installation. This will prevent "vcvarsall.bat"  error or "Visual C++ requirement" error. (Assuming the "distutils.cfg" file did not exist)
 
 		line1: [build]
 		line2: compiler=mingw32
 		
-6.a Add mingw32 to environement path, or set path as typically "C:\MinGW\bin;" in cmd before installing dedupe by cmd. This will prevent critical "NoneType Error" (aka red errors related to certificate failure) at "dedupe" installation.
+6.) Add mingw32 to environement path, or set path as typically "C:\MinGW\bin;" in cmd before installing dedupe by cmd. This will prevent critical "NoneType Error" (aka red errors related to certificate failure) at "dedupe" installation.
 
 7.a. Install dedupe. Cmd: "pip install dedupe"
 
