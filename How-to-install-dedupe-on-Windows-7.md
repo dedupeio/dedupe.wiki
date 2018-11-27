@@ -5,19 +5,23 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 1.a. Install python 3.6 64 bit. https://www.python.org/downloads/release/python-360/
 
 2.a. Install numpy. Cmd: "pip install numpy".
+
 	2.b. Check if numpy installed. Cmd: "pip show numpy".
 
 3.a. Install setuptools 40.6.2. Cmd: "python setuptools_dir/setup.py install". https://pypi.org/project/setuptools/
+
 	3.b. Check if setuptools installed.
 
 4. Install mingw32, download "mingw-get-setup.exe". https://osdn.net/projects/mingw/releases/
 
 
 5. Add the 2 lines below to a new file called distutils.cfg to python<version>/Lib/distils python installation. This will prevent "vcvarsall.bat"  error or "Visual C++ requirement" error. (Assuming the "distutils.cfg" file did not exist)
+
 		line1: [build]
 		line2: compiler=mingw32
 		
 6. Add mingw32 to environement path, or set path as typically "C:\MinGW\bin;" in cmd before installing dedupe by cmd. This will prevent critical "NoneType Error" (aka red errors related to certificate failure) at "dedupe" installation.
 
 7.a. Install dedupe. Cmd: "pip install dedupe"
+
 	7.b. Check if dedupe installed. Cmd: "pip show dedupe".
