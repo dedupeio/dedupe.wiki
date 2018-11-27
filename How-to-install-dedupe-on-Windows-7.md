@@ -12,6 +12,7 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 
 	3.b. Check if setuptools installed.
 
+
 4. Install mingw32, download "mingw-get-setup.exe". https://osdn.net/projects/mingw/releases/
 
 
