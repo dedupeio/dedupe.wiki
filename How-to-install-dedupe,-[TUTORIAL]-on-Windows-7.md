@@ -1,8 +1,11 @@
+https://github.com/dedupeio/dedupe/issues/712
+
 Here are some steps I took in successfully installing dedupe windows 7, without errors:
 
-i.) First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If you don't update pip, you can use install commands with trusted flags: "pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org <Put your-package-name here, eg 'numpy'>".
 
-1.) Install python 3.6 64 bit. https://www.python.org/downloads/release/python-360/
+1.a.) Install python 3.6 64 bit. https://www.python.org/downloads/release/python-360/
+	
+	1.b.) First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If you don't update pip, you can use install commands with trusted flags: "pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org <Put your-package-name here, eg 'numpy'>".
 
 2.a.) Install numpy. Cmd: "pip install numpy".
 
