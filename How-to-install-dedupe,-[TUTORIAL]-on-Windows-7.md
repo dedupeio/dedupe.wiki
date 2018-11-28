@@ -19,7 +19,8 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 5.) Add the 2 lines below to a new file called distutils.cfg to python<version>/Lib/distils python installation. This will prevent "vcvarsall.bat"  error or "Visual C++ requirement" error. (Assuming the "distutils.cfg" file did not exist)
 
 		line1: [build]
-		line2: compiler=mingw32
+		line2: compiler=mingw32.exe 
+                (Note: The ".exe" portion is very important here, and many other guidelines tend to leave this out! This will also help to prevent a NoneType Error.)
 		
 6.) Add mingw32 to environement path, or set path as typically "C:\MinGW\bin;" in cmd before installing dedupe by cmd. This will prevent critical "NoneType Error" (aka red errors related to certificate failure) at "dedupe" installation.
 
