@@ -10,7 +10,7 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 
 3.a. Install setuptools 40.6.2. Cmd: "python setuptools_dir/setup.py install". https://pypi.org/project/setuptools/
 
-	3.b. Check if setuptools installed.
+	3.b. Check if setuptools installed. Cmd: "pip show setuptools ".
 
 
 4.) Install mingw32, download "mingw-get-setup.exe". https://osdn.net/projects/mingw/releases/
@@ -23,6 +23,6 @@ i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If yo
 		
 6.) Add mingw32 to environement path, or set path as typically "C:\MinGW\bin;" in cmd before installing dedupe by cmd. This will prevent critical "NoneType Error" (aka red errors related to certificate failure) at "dedupe" installation.
 
-7.a. Install dedupe. Cmd: "pip install dedupe"
+7.a. Install dedupe. Cmd: "python <location of [dedupe-github-master](https://github.com/dedupeio/dedupe)-folder>/setup.py install" (Note that pip install dedupe yields an error. Use the python command to install dedupe directly from dedupe repository)
 
 	7.b. Check if dedupe installed. Cmd: "pip show dedupe".
