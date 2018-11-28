@@ -4,11 +4,11 @@ i.) First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If y
 
 1.) Install python 3.6 64 bit. https://www.python.org/downloads/release/python-360/
 
-2.a. Install numpy. Cmd: "pip install numpy".
+2.a.) Install numpy. Cmd: "pip install numpy".
 
 	2.b.) Check if numpy installed. Cmd: "pip show numpy".
 
-3.a. Install setuptools 40.6.2. Cmd: "python setuptools_dir/setup.py install". https://pypi.org/project/setuptools/
+3.a.) Install setuptools 40.6.2. Cmd: "python setuptools_dir/setup.py install". https://pypi.org/project/setuptools/
 
 	3.b.) Check if setuptools installed. Cmd: "pip show setuptools ".
 
