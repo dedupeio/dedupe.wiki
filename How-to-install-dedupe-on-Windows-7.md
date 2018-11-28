@@ -1,4 +1,4 @@
-Here are some steps I took to successfully installing dedupe windows 7, without errors:
+Here are some steps I took in successfully installing dedupe windows 7, without errors:
 
 i. First, upgrade pip, to avoid yellow warnings or SSL certificate errors. If you don't update pip, you can use install commands with trusted flags: "pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org <Put your-package-name here, eg 'numpy'>".
 
