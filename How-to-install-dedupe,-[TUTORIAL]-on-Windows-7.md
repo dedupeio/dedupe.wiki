@@ -20,7 +20,7 @@ Here are some steps I took in successfully installing dedupe windows 7, without 
 
 4.b.) Ensure that C:\MinGW\bin (or wherever MinGW is installed) contains gcc.exe. In cmd, do a test "gcc -dumpversion", and if that succeeds you're great. Otherwise, you'll need to go to C:\MinGW\bin, and click mingw-get, then install the mark "...gcc-bin" for installation, then apply changes. 
 
-4.c.) Alternatively instead of 4.a to 4.b above, you could create a folder called MinGW in your C or whatever drive, then copy the contents of [gcc-core package from the same official website](https://osdn.net/projects/mingw/downloads/69779/gcc-7.3.0-1-mingw32-info.tar.xz/) to that folder. It performs the same steps from 4.a. to 
+4.c.) Alternatively instead of 4.a to 4.b above, you could create a folder called MinGW in your C or whatever drive, then copy the contents of [gcc-core package from the same official website](https://osdn.net/projects/mingw/downloads/69779/gcc-7.3.0-1-mingw32-info.tar.xz/) to that folder. It performs the same steps from 4.a. to 4.b.
 
 
 5.) Add the 2 lines below to a new file called distutils.cfg to python<version>/Lib/distils python installation. This will prevent "vcvarsall.bat"  error or "Visual C++ requirement" error. (Assuming the "distutils.cfg" file did not exist)
